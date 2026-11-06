@@ -1,0 +1,78 @@
+name: 🤖 Geração Automática de Artigos — Blog Nexxus
+
+on:
+  # Roda toda terça-feira às 08:00 (horário de Brasília = 11:00 UTC)
+  schedule:
+    - cron: '0 11 * * 2'
+
+  # Permite rodar manualmente pelo GitHub Actions UI
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: 'Tema do artigo (deixe em branco para escolha automática)'
+        required: false
+        default: ''
+
+jobs:
+  generate-article:
+    name: Gerar Artigo com IA
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write   # para fazer push de volta ao repo
+
+    steps:
+      - name: 📥 Checkout do repositório
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 🐍 Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 📦 Instalar dependências
+        run: |
+          pip install google-generativeai --quiet
+
+      - name: 🤖 Gerar artigo com Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          TOPIC="${{ github.event.inputs.topic }}"
+          if [ -n "$TOPIC" ]; then
+            python tools/generate_article.py --topic "$TOPIC"
+          else
+            python tools/generate_article.py
+          fi
+
+      - name: 📝 Verificar se houve mudanças
+        id: check_changes
+        run: |
+          if git diff --quiet; then
+            echo "changed=false" >> $GITHUB_OUTPUT
+          else
+            echo "changed=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: 🚀 Commit e push do novo artigo
+        if: steps.check_changes.outputs.changed == 'true'
+        run: |
+          git config user.name  "Nexxus Bot [IA]"
+          git config user.email "bot@nexxusagencia.com.br"
+          git add artigo.html blog.html
+          ARTICLE_DATE=$(date '+%d/%m/%Y')
+          git commit -m "✍️ Novo artigo gerado automaticamente — $ARTICLE_DATE"
+          git push origin main
+
+      - name: ✅ Resumo da execução
+        run: |
+          if [ "${{ steps.check_changes.outputs.changed }}" == "true" ]; then
+            echo "### ✅ Artigo publicado com sucesso!" >> $GITHUB_STEP_SUMMARY
+            echo "O novo artigo foi gerado e publicado no blog da Nexxus." >> $GITHUB_STEP_SUMMARY
+            echo "🌐 [Ver blog](https://nexxusagencia.github.io/nexxus-site/blog.html)" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "### ⚠️ Nenhuma mudança detectada" >> $GITHUB_STEP_SUMMARY
+            echo "O script rodou mas não gerou alterações nos arquivos." >> $GITHUB_STEP_SUMMARY
+          fi
