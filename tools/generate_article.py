@@ -29,14 +29,16 @@ import textwrap
 from datetime import datetime
 
 # ---------------------------------------------------------------------------
-# Dependência: google-generativeai
+# Dependência: google-genai (SDK atual)
 # ---------------------------------------------------------------------------
 try:
-    import google.generativeai as genai
+    from google import genai
+    from google.genai import types as genai_types
 except ImportError:
-    print("Instalando google-generativeai...")
-    os.system(f"{sys.executable} -m pip install google-generativeai --quiet")
-    import google.generativeai as genai
+    print("Instalando google-genai...")
+    os.system(f"{sys.executable} -m pip install google-genai --quiet")
+    from google import genai
+    from google.genai import types as genai_types
 
 # ---------------------------------------------------------------------------
 # Configuração
@@ -150,15 +152,15 @@ RETORNE APENAS um JSON válido (sem markdown, sem ```):
 
 
 def generate_article(topic: str, api_key: str) -> dict:
-    genai.configure(api_key=api_key)
-    model = genai.GenerativeModel("gemini-1.5-flash")
+    client = genai.Client(api_key=api_key)
 
     prompt = ARTICLE_PROMPT.format(topic=topic, year=datetime.now().year)
     print(f"  Gerando artigo: '{topic}'...")
 
-    response = model.generate_content(
-        prompt,
-        generation_config=genai.types.GenerationConfig(
+    response = client.models.generate_content(
+        model="gemini-2.5-flash",
+        contents=prompt,
+        config=genai_types.GenerateContentConfig(
             temperature=0.7,
             max_output_tokens=4096,
         )
@@ -334,3 +336,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

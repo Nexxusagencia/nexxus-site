@@ -34,7 +34,7 @@ jobs:
 
       - name: 📦 Instalar dependências
         run: |
-          pip install google-generativeai --quiet
+          pip install google-genai --quiet
 
       - name: 🤖 Gerar artigo com Gemini
         env:
@@ -76,3 +76,4 @@ jobs:
             echo "### ⚠️ Nenhuma mudança detectada" >> $GITHUB_STEP_SUMMARY
             echo "O script rodou mas não gerou alterações nos arquivos." >> $GITHUB_STEP_SUMMARY
           fi
+
