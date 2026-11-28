@@ -61,7 +61,7 @@ jobs:
         run: |
           git config user.name  "Nexxus Bot [IA]"
           git config user.email "bot@nexxusagencia.com.br"
-          git add artigo.html blog.html
+          git add artigo.html blog.html index.html
           ARTICLE_DATE=$(date '+%d/%m/%Y')
           git commit -m "✍️ Novo artigo gerado automaticamente — $ARTICLE_DATE"
           git push origin main
