@@ -81,10 +81,10 @@
   <div class="relative z-10 min-h-screen flex flex-col">
 
     <header class="sticky top-4 z-50 px-3 md:px-8 max-w-7xl mx-auto w-full">
-      <nav class="glass-card rounded-full px-4 md:px-6 py-3.5 flex items-center justify-between shadow-2xl relative whitespace-nowrap">
-        <div class="flex items-center gap-3 shrink-0 mr-4 xl:mr-8">
+      <nav class="glass-card rounded-full px-3.5 sm:px-4 md:px-6 py-2.5 sm:py-3.5 flex items-center justify-between shadow-2xl relative whitespace-nowrap">
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0 mr-2 lg:mr-4 xl:mr-8">
           <a href="index.html" class="flex items-center gap-2.5 whitespace-nowrap">
-            <img src="nexxusagencia.com.br/assets/logo-nexxus-white-original-blue.png" alt="Nexxus" class="h-7 sm:h-8 w-auto select-none">
+            <img src="nexxusagencia.com.br/assets/logo-nexxus-white-original-blue.png" alt="Nexxus" class="h-6 sm:h-8 w-auto select-none">
           </a>
           <span class="hidden md:inline-block text-slate-600">|</span>
           <span class="hidden md:inline-block text-xs font-mono text-slate-400 font-medium">Blog</span>
@@ -99,8 +99,8 @@
           <a href="contato.html" class="hover:text-nexxus-blue-400 transition-colors">Contato</a>
         </div>
 
-        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-          <a href="contato.html" class="btn-conic-spin text-xs uppercase tracking-wider px-5 py-2.5">
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0 ml-auto">
+          <a href="contato.html" class="btn-conic-spin text-[11px] sm:text-xs uppercase tracking-wider px-3.5 sm:px-5 py-2 sm:py-2.5">
             <span class="relative z-10 flex items-center gap-2 font-bold text-white">
               <iconify-icon icon="solar:phone-calling-bold" class="text-nexxus-mint-400 text-sm"></iconify-icon>
               <span>Diagnóstico Grátis</span>
@@ -111,7 +111,8 @@
         <!-- Botão Hambúrguer (Mobile) -->
         <button
           id="mobile-menu-btn"
-          class="lg:hidden flex items-center justify-center w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-nexxus-blue-500 text-white transition-all ml-auto shrink-0"
+          type="button"
+          class="lg:hidden flex items-center justify-center w-10 h-10 rounded-full bg-slate-900 border border-slate-700 hover:border-nexxus-blue-500 text-white transition-all ml-3 shrink-0"
           aria-label="Abrir menu"
           aria-expanded="false"
           aria-controls="mobile-menu-drawer"
@@ -135,18 +136,21 @@
          ============================================================ -->
     <div
       id="mobile-menu-drawer"
-      class="fixed inset-x-0 top-0 z-40 lg:hidden translate-y-[-110%] transition-transform duration-300 ease-in-out"
+      class="fixed inset-0 z-40 lg:hidden pointer-events-none"
       aria-hidden="true"
     >
       <!-- Overlay backdrop -->
       <div
         id="mobile-menu-backdrop"
-        class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm opacity-0 transition-opacity duration-300"
+        class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm opacity-0 transition-opacity duration-300"
         onclick="toggleMobileMenu()"
       ></div>
 
       <!-- Painel do menu -->
-      <div class="relative z-10 bg-slate-950 border-b border-slate-800/60 shadow-2xl px-5 pt-24 pb-8 flex flex-col gap-2">
+      <div
+        id="mobile-menu-panel"
+        class="relative z-10 bg-slate-950/95 backdrop-blur-xl border-b border-slate-800/80 shadow-2xl px-5 pt-24 pb-8 flex flex-col gap-2 -translate-y-full transition-transform duration-300 ease-out max-h-[100dvh] overflow-y-auto"
+      >
 
         <!-- Links de Navegação -->
         <nav class="flex flex-col gap-1">
@@ -593,5 +597,78 @@
       });
     };
   </script>
+    <script id="mobile-menu-script">
+      /* ---- Mobile Menu Toggle (Hambúrguer) ---- */
+      window.toggleMobileMenu = function(forceClose) {
+        var drawer    = document.getElementById('mobile-menu-drawer');
+        var panel     = document.getElementById('mobile-menu-panel');
+        var backdrop  = document.getElementById('mobile-menu-backdrop');
+        var btn       = document.getElementById('mobile-menu-btn');
+        var hamIcon   = document.getElementById('hamburger-icon');
+        var closeIcon = document.getElementById('close-icon');
+        if (!drawer || !panel || !btn) return;
+
+        var isOpen = drawer.getAttribute('aria-hidden') === 'false';
+        var shouldClose = forceClose === true || isOpen;
+
+        if (shouldClose) {
+          drawer.classList.add('pointer-events-none');
+          drawer.classList.remove('pointer-events-auto');
+          panel.classList.add('-translate-y-full');
+          panel.classList.remove('translate-y-0');
+          if (backdrop) {
+            backdrop.classList.remove('opacity-100');
+            backdrop.classList.add('opacity-0');
+          }
+          drawer.setAttribute('aria-hidden', 'true');
+          btn.setAttribute('aria-expanded', 'false');
+          btn.setAttribute('aria-label', 'Abrir menu');
+          if (hamIcon) hamIcon.classList.remove('hidden');
+          if (closeIcon) closeIcon.classList.add('hidden');
+          document.body.style.overflow = '';
+        } else {
+          drawer.classList.remove('pointer-events-none');
+          drawer.classList.add('pointer-events-auto');
+          panel.classList.remove('-translate-y-full');
+          panel.classList.add('translate-y-0');
+          if (backdrop) {
+            backdrop.classList.remove('opacity-0');
+            backdrop.classList.add('opacity-100');
+          }
+          drawer.setAttribute('aria-hidden', 'false');
+          btn.setAttribute('aria-expanded', 'true');
+          btn.setAttribute('aria-label', 'Fechar menu');
+          if (hamIcon) hamIcon.classList.add('hidden');
+          if (closeIcon) closeIcon.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+        }
+      };
+
+      document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('#mobile-menu-drawer a').forEach(function(link) {
+          link.addEventListener('click', function() {
+            window.toggleMobileMenu(true);
+          });
+        });
+      });
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+          var drawer = document.getElementById('mobile-menu-drawer');
+          if (drawer && drawer.getAttribute('aria-hidden') === 'false') {
+            window.toggleMobileMenu(true);
+          }
+        }
+      });
+
+      window.addEventListener('resize', function() {
+        if (window.innerWidth >= 1024) {
+          var drawer = document.getElementById('mobile-menu-drawer');
+          if (drawer && drawer.getAttribute('aria-hidden') === 'false') {
+            window.toggleMobileMenu(true);
+          }
+        }
+      });
+    </script>
 </body>
 </html>
