@@ -94,7 +94,7 @@
       font-weight: 400 !important;
       letter-spacing: 0.035em;
       text-transform: uppercase;
-      line-height: 1.15 !important;
+      line-height: 1.24 !important;
     }
 
     /* Subtítulos dos Cards (H3, H4, H5, H6, .card-title): Oswald Condensed Regular */
@@ -322,6 +322,7 @@
     .delay-7 { transition-delay: 560ms !important; }
     .delay-8 { transition-delay: 640ms !important; }
   </style>
+  <link rel="icon" type="image/svg+xml" href="nexxusagencia.com.br/assets/49309fe63628286a_favicon.svg">
 </head>
 <body class="relative min-h-screen antialiased selection:bg-nexxus-blue-500/30 selection:text-white">
 
@@ -1202,13 +1203,13 @@
 
   <!-- POPUP MODAL: SIMULADOR DE ROI INTERATIVO B2B -->
   <div id="roi-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-xl z-50 hidden items-center justify-center p-4 sm:p-6 opacity-0 pointer-events-none transition-all duration-300">
-    <div class="glass-card rounded-[32px] max-w-2xl w-full p-6 sm:p-8 border border-nexxus-blue-500/30 shadow-[0_25px_60px_rgba(0,0,0,0.9),_inset_0_1px_1px_rgba(255,255,255,0.1)] relative overflow-hidden text-white transform scale-95 transition-transform duration-300" id="roi-modal-content">
+    <div class="glass-card rounded-[28px] sm:rounded-[32px] max-w-2xl w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-8 border border-nexxus-blue-500/30 shadow-[0_25px_60px_rgba(0,0,0,0.9),_inset_0_1px_1px_rgba(255,255,255,0.1)] relative text-white transform scale-95 transition-transform duration-300" id="roi-modal-content">
       <div class="bc-corner bc-corner-tl"></div><div class="bc-corner bc-corner-br"></div>
 
       <!-- Header do Modal -->
       <div class="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-nexxus-blue-500/20 border border-nexxus-blue-500/40 flex items-center justify-center text-nexxus-mint-400 text-xl shadow-glow-blue">
+          <div class="w-10 h-10 shrink-0 rounded-xl bg-nexxus-blue-500/20 border border-nexxus-blue-500/40 flex items-center justify-center text-nexxus-mint-400 text-xl shadow-glow-blue">
             <iconify-icon icon="solar:calculator-bold-duotone"></iconify-icon>
           </div>
           <div>
@@ -1217,7 +1218,7 @@
           </div>
         </div>
 
-        <button onclick="closeRoiModal()" class="w-9 h-9 rounded-full bg-slate-900 border border-slate-700 hover:border-nexxus-blue-400 text-slate-300 hover:text-white flex items-center justify-center text-lg transition-colors">
+        <button type="button" onclick="closeRoiModal()" aria-label="Fechar simulador" class="w-9 h-9 shrink-0 rounded-full bg-slate-900 border border-slate-700 hover:border-nexxus-blue-400 text-slate-300 hover:text-white flex items-center justify-center text-lg transition-colors">
           <iconify-icon icon="solar:close-circle-bold"></iconify-icon>
         </button>
       </div>

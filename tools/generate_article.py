@@ -420,7 +420,7 @@ def build_home_blog_card(post: dict, index_num: int) -> str:
     cover = html.escape(post.get("coverImage", COVER_PLACEHOLDER))
 
     return f'''            <!-- Card {index_num} -->
-            <div class="spotlight-card bg-slate-50/90 border border-slate-200/90 p-5 rounded-3xl relative shadow-sm hover:shadow-xl transition-all flex flex-col justify-between reveal-scale delay-{index_num} group">
+            <div class="min-w-[82vw] sm:min-w-[320px] md:min-w-0 snap-start spotlight-card bg-slate-50/90 border border-slate-200/90 p-5 rounded-3xl relative shadow-sm hover:shadow-xl transition-all flex flex-col justify-between reveal-scale delay-{index_num} group">
               <div class="space-y-4">
                 <a href="{href}" class="block relative rounded-2xl overflow-hidden h-[200px] border border-slate-200">
                   <img src="{cover}" alt="{title_esc}" loading="lazy" width="400" height="200" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">

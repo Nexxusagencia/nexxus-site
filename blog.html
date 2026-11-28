@@ -88,13 +88,19 @@
       overflow-x: hidden;
     }
 
-        /* Títulos Principais de Alto Impacto (H1, H2, .main-title, .title-bold): Anton */
+    /* Títulos Principais de Alto Impacto (H1, H2, .main-title, .title-bold): Anton */
     h1, h2, .main-title, .title-bold {
       font-family: 'Anton', sans-serif !important;
       font-weight: 400 !important;
-      letter-spacing: 0.035em;
+      letter-spacing: 0.03em;
       text-transform: uppercase;
-      line-height: 1.15 !important;
+      line-height: 1.3 !important;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media (max-width: 767px) {
+      .bc-corner { display: none !important; }
     }
 
     /* Subtítulos dos Cards (H3, H4, H5, H6, .card-title): Oswald Condensed Regular */
@@ -293,6 +299,7 @@
     .delay-5 { transition-delay: 0.40s !important; }
     .delay-6 { transition-delay: 0.48s !important; }
   </style>
+  <link rel="icon" type="image/svg+xml" href="nexxusagencia.com.br/assets/49309fe63628286a_favicon.svg">
 </head>
 <body class="relative min-h-screen antialiased selection:bg-nexxus-blue-500/30 selection:text-white">
 
@@ -439,48 +446,48 @@
       </div>
     </div>
 
-    <main class="flex-1 space-y-12 md:space-y-16 py-8">
+    <main class="flex-1 space-y-6 md:space-y-16 py-4 sm:py-8">
 
       <!-- SEÇÃO HERO DO BLOG -->
-      <section id="hero" class="relative px-4 md:px-8 max-w-7xl mx-auto w-full pt-8 md:pt-12">
-        <div class="text-center max-w-4xl mx-auto space-y-6">
+      <section id="hero" class="relative px-4 md:px-8 max-w-7xl mx-auto w-full pt-3 sm:pt-8 md:pt-12">
+        <div class="text-center max-w-4xl mx-auto space-y-3.5 sm:space-y-6">
           
           <!-- Breadcrumb Navigation -->
-          <nav class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs font-mono text-slate-400 hero-anim-1">
+          <nav class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-900/80 border border-slate-800 text-xs font-mono text-slate-400 hero-anim-1">
             <a href="index.html" class="hover:text-nexxus-blue-400 transition-colors">Início</a>
             <span class="text-slate-600">/</span>
             <span class="text-nexxus-blue-400 font-semibold">Blog</span>
           </nav>
 
-          <div class="block hero-anim-2">
+          <div class="hidden sm:block hero-anim-2">
             <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-nexxus-blue-500/10 border border-nexxus-blue-500/30 text-xs font-mono text-nexxus-blue-400 font-bold uppercase tracking-wider">
               Conteúdo Prático & Estratégia de Vendas B2B
             </span>
           </div>
 
-          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-wide text-white uppercase leading-tight max-w-4xl mx-auto hero-anim-3">
+          <h1 class="text-[28px] sm:text-5xl lg:text-6xl font-bold tracking-wide text-white uppercase max-w-4xl mx-auto hero-anim-3">
             Inteligência Comercial, <span class="highlight-blue">Processos e Terceirização</span>
           </h1>
 
-          <p class="text-base md:text-lg text-slate-300 font-light max-w-2xl mx-auto leading-relaxed hero-anim-4">
+          <p class="text-sm sm:text-base md:text-lg text-slate-300 font-light max-w-2xl mx-auto leading-relaxed hero-anim-4">
             Artigos práticos da equipe Nexxus sobre terceirização comercial, SDR, Hunter e Closer, cadências multicanais e gestão de vendas por dados.
           </p>
 
-          <!-- Filtros de Categorias -->
-          <div class="pt-4 flex flex-wrap items-center justify-center gap-2.5 hero-anim-5">
-            <button onclick="filterArticles('todos', event)" class="filter-btn px-4 py-2 rounded-full bg-nexxus-blue-500 text-white font-bold text-xs font-mono uppercase tracking-wider shadow-sm transition-all active-filter">
+          <!-- Filtros de Categorias (1 linha rolável no mobile para mostrar artigos já na 1ª tela) -->
+          <div class="pt-2 sm:pt-4 flex sm:flex-wrap items-center justify-start sm:justify-center gap-2 sm:gap-2.5 overflow-x-auto sm:overflow-visible whitespace-nowrap pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar hero-anim-5">
+            <button onclick="filterArticles('todos', event)" class="filter-btn shrink-0 px-4 py-2 rounded-full bg-nexxus-blue-500 text-white font-bold text-xs font-mono uppercase tracking-wider shadow-sm transition-all active-filter">
               Todos
             </button>
-            <button onclick="filterArticles('terceirizacao', event)" class="filter-btn px-4 py-2 rounded-full bg-slate-900/80 border border-slate-800 text-slate-300 hover:text-white font-bold text-xs font-mono uppercase tracking-wider transition-all">
+            <button onclick="filterArticles('terceirizacao', event)" class="filter-btn shrink-0 px-4 py-2 rounded-full bg-slate-900/80 border border-slate-800 text-slate-300 hover:text-white font-bold text-xs font-mono uppercase tracking-wider transition-all">
               Terceirização Comercial
             </button>
-            <button onclick="filterArticles('vendas-b2b', event)" class="filter-btn px-4 py-2 rounded-full bg-slate-900/80 border border-slate-800 text-slate-300 hover:text-white font-bold text-xs font-mono uppercase tracking-wider transition-all">
+            <button onclick="filterArticles('vendas-b2b', event)" class="filter-btn shrink-0 px-4 py-2 rounded-full bg-slate-900/80 border border-slate-800 text-slate-300 hover:text-white font-bold text-xs font-mono uppercase tracking-wider transition-all">
               Vendas B2B
             </button>
-            <button onclick="filterArticles('estrategia', event)" class="filter-btn px-4 py-2 rounded-full bg-slate-900/80 border border-slate-800 text-slate-300 hover:text-white font-bold text-xs font-mono uppercase tracking-wider transition-all">
+            <button onclick="filterArticles('estrategia', event)" class="filter-btn shrink-0 px-4 py-2 rounded-full bg-slate-900/80 border border-slate-800 text-slate-300 hover:text-white font-bold text-xs font-mono uppercase tracking-wider transition-all">
               Estratégia
             </button>
-            <button onclick="filterArticles('metricas', event)" class="filter-btn px-4 py-2 rounded-full bg-slate-900/80 border border-slate-800 text-slate-300 hover:text-white font-bold text-xs font-mono uppercase tracking-wider transition-all">
+            <button onclick="filterArticles('metricas', event)" class="filter-btn shrink-0 px-4 py-2 rounded-full bg-slate-900/80 border border-slate-800 text-slate-300 hover:text-white font-bold text-xs font-mono uppercase tracking-wider transition-all">
               Métricas & SDR
             </button>
           </div>
@@ -489,7 +496,7 @@
       </section>
 
       <!-- LISTAGEM DOS ARTIGOS (FUNDO BRANCO FULL BLEED) -->
-      <section id="artigos-grid" class="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] bg-white border-y border-slate-200/80 py-16 sm:py-24 text-slate-900 overflow-hidden scroll-mt-28 reveal z-10">
+      <section id="artigos-grid" class="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] bg-white border-y border-slate-200/80 py-8 sm:py-16 md:py-24 text-slate-900 overflow-hidden scroll-mt-28 reveal z-10">
         <div class="max-w-6xl mx-auto px-4 md:px-8 relative z-10">
           
           <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -871,13 +878,13 @@
 
   <!-- POPUP MODAL: SIMULADOR DE ROI INTERATIVO B2B -->
   <div id="roi-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-xl z-50 hidden items-center justify-center p-4 sm:p-6 opacity-0 pointer-events-none transition-all duration-300">
-    <div class="glass-card rounded-[32px] max-w-2xl w-full p-6 sm:p-8 border border-nexxus-blue-500/30 shadow-[0_25px_60px_rgba(0,0,0,0.9),_inset_0_1px_1px_rgba(255,255,255,0.1)] relative overflow-hidden text-white transform scale-95 transition-transform duration-300" id="roi-modal-content">
+    <div class="glass-card rounded-[28px] sm:rounded-[32px] max-w-2xl w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-8 border border-nexxus-blue-500/30 shadow-[0_25px_60px_rgba(0,0,0,0.9),_inset_0_1px_1px_rgba(255,255,255,0.1)] relative text-white transform scale-95 transition-transform duration-300" id="roi-modal-content">
       <div class="bc-corner bc-corner-tl"></div><div class="bc-corner bc-corner-br"></div>
 
       <!-- Header do Modal -->
       <div class="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-nexxus-blue-500/20 border border-nexxus-blue-500/40 flex items-center justify-center text-nexxus-mint-400 text-xl shadow-glow-blue">
+          <div class="w-10 h-10 shrink-0 rounded-xl bg-nexxus-blue-500/20 border border-nexxus-blue-500/40 flex items-center justify-center text-nexxus-mint-400 text-xl shadow-glow-blue">
             <iconify-icon icon="solar:calculator-bold-duotone"></iconify-icon>
           </div>
           <div>
@@ -886,7 +893,7 @@
           </div>
         </div>
 
-        <button onclick="closeRoiModal()" class="w-9 h-9 rounded-full bg-slate-900 border border-slate-700 hover:border-nexxus-blue-400 text-slate-300 hover:text-white flex items-center justify-center text-lg transition-colors">
+        <button type="button" onclick="closeRoiModal()" aria-label="Fechar simulador" class="w-9 h-9 shrink-0 rounded-full bg-slate-900 border border-slate-700 hover:border-nexxus-blue-400 text-slate-300 hover:text-white flex items-center justify-center text-lg transition-colors">
           <iconify-icon icon="solar:close-circle-bold"></iconify-icon>
         </button>
       </div>
