@@ -921,14 +921,14 @@
           <!-- LEFT COLUMN: COPY & CTAS (lg:col-span-7) -->
           <div class="lg:col-span-7 xl:col-span-6 space-y-5 lg:space-y-6 text-left relative z-10">
 
-          <!-- Dual CTA Row -->
-          <div class="reveal flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-1">
-            <!-- Main Action CTA Button (Mint Beam) -->
-            <button type="button" onclick="openDiagnosticoModal()" class="btn-beam w-full sm:w-auto justify-center relative group overflow-hidden px-6 sm:px-8 py-4 rounded-full bg-nexxus-mint-500 text-slate-950 font-bold text-xs md:text-sm uppercase tracking-wider shadow-btn-mint hover:shadow-glow-mint hover:scale-[1.03] active:scale-95 transition-all inline-flex items-center gap-2.5">
-              <span class="hidden sm:inline-flex rounded-full h-2.5 w-2.5 bg-slate-950"></span>
-              <span>AGENDAR DIAGNÓSTICO GRÁTIS</span>
-              <iconify-icon icon="solar:arrow-right-linear" class="text-base text-slate-950 shrink-0"></iconify-icon>
-            </button>
+            <!-- Eyebrow Badge -->
+            <div class="reveal inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-nexxus-blue-500/30 shadow-glass-inset backdrop-blur-md relative max-w-full">
+              <span class="w-2 h-2 rounded-full bg-nexxus-blue-400 shrink-0"></span>
+              <span class="text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-nexxus-blue-400 font-mono truncate">
+                <span class="sm:hidden">NEXXUS • OPERAÇÃO COMERCIAL B2B</span>
+                <span class="hidden sm:inline">NEXXUS // TERCEIRIZAÇÃO & ESTRUTURAÇÃO COMERCIAL B2B</span>
+              </span>
+            </div>
 
             <!-- Main Headline -->
             <h1
@@ -949,12 +949,12 @@
             <!-- Dual CTA Row -->
             <div class="reveal flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-1">
               <!-- Main Action CTA Button (Mint Beam) -->
-              <a href="#contato"
+              <button type="button" onclick="openDiagnosticoModal()"
                 class="btn-beam w-full sm:w-auto justify-center relative group overflow-hidden px-6 sm:px-8 py-4 rounded-full bg-nexxus-mint-500 text-slate-950 font-bold text-xs md:text-sm uppercase tracking-wider shadow-btn-mint hover:shadow-glow-mint hover:scale-[1.03] active:scale-95 transition-all inline-flex items-center gap-2.5">
                 <span class="hidden sm:inline-flex rounded-full h-2.5 w-2.5 bg-slate-950"></span>
                 <span>AGENDAR DIAGNÓSTICO GRÁTIS</span>
                 <iconify-icon icon="solar:arrow-right-linear" class="text-base text-slate-950 shrink-0"></iconify-icon>
-              </a>
+              </button>
 
               <!-- Secondary CTA Button (ROI Calculator) -->
               <button type="button" onclick="openRoiModal()"
@@ -2327,103 +2327,100 @@
           </div>
         </section>
 
-        </div>
-      </section>
-
-      <!-- DOBRA 9: PERGUNTAS FREQUENTES (FAQ COMPACTO COM "VER MAIS") -->
-      <section id="faq" class="scroll-mt-28 reveal">
-        <div class="text-center max-w-3xl mx-auto mb-8 md:mb-12 space-y-2.5 sm:space-y-3">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-nexxus-mint-500/10 border border-nexxus-mint-500/30 text-nexxus-mint-400 text-xs font-bold font-mono uppercase tracking-wider">
-            <iconify-icon icon="solar:question-circle-bold" class="text-sm"></iconify-icon>
-            Tire Suas Dúvidas
+        <!-- DOBRA 9: PERGUNTAS FREQUENTES (FAQ COMPACTO COM "VER MAIS") -->
+        <section id="faq" class="scroll-mt-28 reveal">
+          <div class="text-center max-w-3xl mx-auto mb-8 md:mb-12 space-y-2.5 sm:space-y-3">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-nexxus-mint-500/10 border border-nexxus-mint-500/30 text-nexxus-mint-400 text-xs font-bold font-mono uppercase tracking-wider">
+              <iconify-icon icon="solar:question-circle-bold" class="text-sm"></iconify-icon>
+              Tire Suas Dúvidas
+            </div>
+            <h2 class="text-2xl sm:text-3xl md:text-5xl font-bold text-white uppercase">
+              Perguntas <span class="text-nexxus-mint-400">Frequentes</span>
+            </h2>
+            <p class="text-slate-300 font-light text-sm sm:text-base">
+              Respostas diretas sobre a terceirização comercial e a operação Nexxus.
+            </p>
           </div>
-          <h2 class="text-2xl sm:text-3xl md:text-5xl font-bold text-white uppercase">
-            Perguntas <span class="text-nexxus-mint-400">Frequentes</span>
-          </h2>
-          <p class="text-slate-300 font-light text-sm sm:text-base">
-            Respostas diretas sobre a terceirização comercial e a operação Nexxus.
-          </p>
-        </div>
 
-        <div class="max-w-3xl mx-auto space-y-2.5 sm:space-y-3">
+          <div class="max-w-3xl mx-auto space-y-2.5 sm:space-y-3">
 
-          <!-- FAQ Item 1 (Top 3 - sempre visível) -->
-          <div class="glass-card rounded-2xl overflow-hidden border border-white/10 transition-colors">
-            <button type="button" onclick="toggleFaq(1)" class="w-full px-4 py-4 sm:px-6 sm:py-5 text-left flex items-center justify-between gap-3 focus:outline-none">
-              <span class="text-sm sm:text-base font-semibold text-white normal-case">Devo contratar um vendedor CLT, PJ ou terceirizar o comercial?</span>
-              <span id="faq-icon-1" class="w-7 h-7 rounded-full bg-nexxus-blue-500/20 text-nexxus-blue-400 flex items-center justify-center text-base font-bold shrink-0">+</span>
-            </button>
-            <div id="faq-answer-1" class="hidden px-4 pb-4 sm:px-6 sm:pb-5 text-slate-300 text-xs sm:text-sm font-light leading-relaxed border-t border-white/5 pt-3">
-              Contratar um vendedor CLT ou PJ expõe a empresa ao risco de turnover, alto custo de onboarding e meses sem resultado. A terceirização comercial entrega uma squad completa (SDR, Hunter e Closer) operando em até 20 dias, com método já validado, sem você precisar selecionar, treinar ou gerenciar o time.
+            <!-- FAQ Item 1 (Top 3 - sempre visível) -->
+            <div class="glass-card rounded-2xl overflow-hidden border border-white/10 transition-colors">
+              <button type="button" onclick="toggleFaq(1)" class="w-full px-4 py-4 sm:px-6 sm:py-5 text-left flex items-center justify-between gap-3 focus:outline-none">
+                <span class="text-sm sm:text-base font-semibold text-white normal-case">Devo contratar um vendedor CLT, PJ ou terceirizar o comercial?</span>
+                <span id="faq-icon-1" class="w-7 h-7 rounded-full bg-nexxus-blue-500/20 text-nexxus-blue-400 flex items-center justify-center text-base font-bold shrink-0">+</span>
+              </button>
+              <div id="faq-answer-1" class="hidden px-4 pb-4 sm:px-6 sm:pb-5 text-slate-300 text-xs sm:text-sm font-light leading-relaxed border-t border-white/5 pt-3">
+                Contratar um vendedor CLT ou PJ expõe a empresa ao risco de turnover, alto custo de onboarding e meses sem resultado. A terceirização comercial entrega uma squad completa (SDR, Hunter e Closer) operando em até 20 dias, com método já validado, sem você precisar selecionar, treinar ou gerenciar o time.
+              </div>
             </div>
 
-          <!-- FAQ Item 5 (Top 3 - sempre visível) -->
-          <div class="glass-card rounded-2xl overflow-hidden border border-white/10 transition-colors">
-            <button type="button" onclick="toggleFaq(5)" class="w-full px-4 py-4 sm:px-6 sm:py-5 text-left flex items-center justify-between gap-3 focus:outline-none">
-              <span class="text-sm sm:text-base font-semibold text-white normal-case">Em quanto tempo vejo resultado com a Nexxus?</span>
-              <span id="faq-icon-5" class="w-7 h-7 rounded-full bg-nexxus-blue-500/20 text-nexxus-blue-400 flex items-center justify-center text-base font-bold shrink-0">+</span>
-            </button>
-            <div id="faq-answer-5" class="hidden px-4 pb-4 sm:px-6 sm:pb-5 text-slate-300 text-xs sm:text-sm font-light leading-relaxed border-t border-white/5 pt-3">
-              A operação sai do zero e está no ar em 20 dias: diagnóstico e arquitetura (dias 1 a 7), montagem e treinamento do time (dias 8 a 14) e operação ativa gerando leads qualificados (dias 15 a 20). Os primeiros resultados mensuráveis aparecem já no primeiro mês.
+            <!-- FAQ Item 5 (Top 3 - sempre visível) -->
+            <div class="glass-card rounded-2xl overflow-hidden border border-white/10 transition-colors">
+              <button type="button" onclick="toggleFaq(5)" class="w-full px-4 py-4 sm:px-6 sm:py-5 text-left flex items-center justify-between gap-3 focus:outline-none">
+                <span class="text-sm sm:text-base font-semibold text-white normal-case">Em quanto tempo vejo resultado com a Nexxus?</span>
+                <span id="faq-icon-5" class="w-7 h-7 rounded-full bg-nexxus-blue-500/20 text-nexxus-blue-400 flex items-center justify-center text-base font-bold shrink-0">+</span>
+              </button>
+              <div id="faq-answer-5" class="hidden px-4 pb-4 sm:px-6 sm:pb-5 text-slate-300 text-xs sm:text-sm font-light leading-relaxed border-t border-white/5 pt-3">
+                A operação sai do zero e está no ar em 20 dias: diagnóstico e arquitetura (dias 1 a 7), montagem e treinamento do time (dias 8 a 14) e operação ativa gerando leads qualificados (dias 15 a 20). Os primeiros resultados mensuráveis aparecem já no primeiro mês.
+              </div>
             </div>
 
-          <!-- FAQ Item 6 (Top 3 - sempre visível) -->
-          <div class="glass-card rounded-2xl overflow-hidden border border-white/10 transition-colors">
-            <button type="button" onclick="toggleFaq(6)" class="w-full px-4 py-4 sm:px-6 sm:py-5 text-left flex items-center justify-between gap-3 focus:outline-none">
-              <span class="text-sm sm:text-base font-semibold text-white normal-case">Qual é o investimento para terceirização comercial?</span>
-              <span id="faq-icon-6" class="w-7 h-7 rounded-full bg-nexxus-blue-500/20 text-nexxus-blue-400 flex items-center justify-center text-base font-bold shrink-0">+</span>
-            </button>
-            <div id="faq-answer-6" class="hidden px-4 pb-4 sm:px-6 sm:pb-5 text-slate-300 text-xs sm:text-sm font-light leading-relaxed border-t border-white/5 pt-3">
-              O investimento varia conforme o escopo: tamanho da squad, canais de prospecção e complexidade do ciclo de venda. A Nexxus faz um diagnóstico gratuito para apresentar a proposta personalizada.
+            <!-- FAQ Item 6 (Top 3 - sempre visível) -->
+            <div class="glass-card rounded-2xl overflow-hidden border border-white/10 transition-colors">
+              <button type="button" onclick="toggleFaq(6)" class="w-full px-4 py-4 sm:px-6 sm:py-5 text-left flex items-center justify-between gap-3 focus:outline-none">
+                <span class="text-sm sm:text-base font-semibold text-white normal-case">Qual é o investimento para terceirização comercial?</span>
+                <span id="faq-icon-6" class="w-7 h-7 rounded-full bg-nexxus-blue-500/20 text-nexxus-blue-400 flex items-center justify-center text-base font-bold shrink-0">+</span>
+              </button>
+              <div id="faq-answer-6" class="hidden px-4 pb-4 sm:px-6 sm:pb-5 text-slate-300 text-xs sm:text-sm font-light leading-relaxed border-t border-white/5 pt-3">
+                O investimento varia conforme o escopo: tamanho da squad, canais de prospecção e complexidade do ciclo de venda. A Nexxus faz um diagnóstico gratuito para apresentar a proposta personalizada.
+              </div>
             </div>
 
-          <!-- Perguntas extras (ocultas até clicar em "Ver mais 3 perguntas") -->
-          <div class="faq-extra-item hidden glass-card rounded-2xl overflow-hidden border border-white/10 transition-colors">
-            <button type="button" onclick="toggleFaq(2)" class="w-full px-4 py-4 sm:px-6 sm:py-5 text-left flex items-center justify-between gap-3 focus:outline-none">
-              <span class="text-sm sm:text-base font-semibold text-white normal-case">O que é terceirização comercial (BPO de vendas)?</span>
-              <span id="faq-icon-2" class="w-7 h-7 rounded-full bg-nexxus-blue-500/20 text-nexxus-blue-400 flex items-center justify-center text-base font-bold shrink-0">+</span>
-            </button>
-            <div id="faq-answer-2" class="hidden px-4 pb-4 sm:px-6 sm:pb-5 text-slate-300 text-xs sm:text-sm font-light leading-relaxed border-t border-white/5 pt-3">
-              Terceirização comercial (BPO de vendas) é quando uma equipe especializada assume a operação comercial da sua empresa: prospectando, qualificando e fechando negócios com método, dados e governança. A Nexxus coloca a operação no ar em 20 dias.
+            <!-- Perguntas extras (ocultas até clicar em "Ver mais 3 perguntas") -->
+            <div class="faq-extra-item hidden glass-card rounded-2xl overflow-hidden border border-white/10 transition-colors">
+              <button type="button" onclick="toggleFaq(2)" class="w-full px-4 py-4 sm:px-6 sm:py-5 text-left flex items-center justify-between gap-3 focus:outline-none">
+                <span class="text-sm sm:text-base font-semibold text-white normal-case">O que é terceirização comercial (BPO de vendas)?</span>
+                <span id="faq-icon-2" class="w-7 h-7 rounded-full bg-nexxus-blue-500/20 text-nexxus-blue-400 flex items-center justify-center text-base font-bold shrink-0">+</span>
+              </button>
+              <div id="faq-answer-2" class="hidden px-4 pb-4 sm:px-6 sm:pb-5 text-slate-300 text-xs sm:text-sm font-light leading-relaxed border-t border-white/5 pt-3">
+                Terceirização comercial (BPO de vendas) é quando uma equipe especializada assume a operação comercial da sua empresa: prospectando, qualificando e fechando negócios com método, dados e governança. A Nexxus coloca a operação no ar em 20 dias.
+              </div>
             </div>
 
-          <div class="faq-extra-item hidden glass-card rounded-2xl overflow-hidden border border-white/10 transition-colors">
-            <button type="button" onclick="toggleFaq(3)" class="w-full px-4 py-4 sm:px-6 sm:py-5 text-left flex items-center justify-between gap-3 focus:outline-none">
-              <span class="text-sm sm:text-base font-semibold text-white normal-case">Como estruturar uma equipe de vendas B2B do zero?</span>
-              <span id="faq-icon-3" class="w-7 h-7 rounded-full bg-nexxus-blue-500/20 text-nexxus-blue-400 flex items-center justify-center text-base font-bold shrink-0">+</span>
-            </button>
-            <div id="faq-answer-3" class="hidden px-4 pb-4 sm:px-6 sm:pb-5 text-slate-300 text-xs sm:text-sm font-light leading-relaxed border-t border-white/5 pt-3">
-              Exige: 1) Definir o ICP, 2) Desenhar o funil e o CRM, 3) Criar o playbook com cadência D1-D12, 4) Alocar os papéis certos (SDR, Hunter, Closer) e 5) Implantar gestão por dados. A Nexxus entrega essa estrutura completa em até 20 dias.
+            <div class="faq-extra-item hidden glass-card rounded-2xl overflow-hidden border border-white/10 transition-colors">
+              <button type="button" onclick="toggleFaq(3)" class="w-full px-4 py-4 sm:px-6 sm:py-5 text-left flex items-center justify-between gap-3 focus:outline-none">
+                <span class="text-sm sm:text-base font-semibold text-white normal-case">Como estruturar uma equipe de vendas B2B do zero?</span>
+                <span id="faq-icon-3" class="w-7 h-7 rounded-full bg-nexxus-blue-500/20 text-nexxus-blue-400 flex items-center justify-center text-base font-bold shrink-0">+</span>
+              </button>
+              <div id="faq-answer-3" class="hidden px-4 pb-4 sm:px-6 sm:pb-5 text-slate-300 text-xs sm:text-sm font-light leading-relaxed border-t border-white/5 pt-3">
+                Exige: 1) Definir o ICP, 2) Desenhar o funil e o CRM, 3) Criar o playbook com cadência D1-D12, 4) Alocar os papéis certos (SDR, Hunter, Closer) e 5) Implantar gestão por dados. A Nexxus entrega essa estrutura completa em até 20 dias.
+              </div>
             </div>
 
-          <div class="faq-extra-item hidden glass-card rounded-2xl overflow-hidden border border-white/10 transition-colors">
-            <button type="button" onclick="toggleFaq(4)" class="w-full px-4 py-4 sm:px-6 sm:py-5 text-left flex items-center justify-between gap-3 focus:outline-none">
-              <span class="text-sm sm:text-base font-semibold text-white normal-case">O que faz um SDR, Hunter e Closer?</span>
-              <span id="faq-icon-4" class="w-7 h-7 rounded-full bg-nexxus-blue-500/20 text-nexxus-blue-400 flex items-center justify-center text-base font-bold shrink-0">+</span>
-            </button>
-            <div id="faq-answer-4" class="hidden px-4 pb-4 sm:px-6 sm:pb-5 text-slate-300 text-xs sm:text-sm font-light leading-relaxed border-t border-white/5 pt-3">
-              SDR qualifica leads inbound e agenda reuniões. Hunter prospecta ativamente o ICP com social selling e listas segmentadas. Closer conduz a reunião, quebra objeções com SPIN Selling e fecha o contrato. A Nexxus opera os três perfis integrados.
+            <div class="faq-extra-item hidden glass-card rounded-2xl overflow-hidden border border-white/10 transition-colors">
+              <button type="button" onclick="toggleFaq(4)" class="w-full px-4 py-4 sm:px-6 sm:py-5 text-left flex items-center justify-between gap-3 focus:outline-none">
+                <span class="text-sm sm:text-base font-semibold text-white normal-case">O que faz um SDR, Hunter e Closer?</span>
+                <span id="faq-icon-4" class="w-7 h-7 rounded-full bg-nexxus-blue-500/20 text-nexxus-blue-400 flex items-center justify-center text-base font-bold shrink-0">+</span>
+              </button>
+              <div id="faq-answer-4" class="hidden px-4 pb-4 sm:px-6 sm:pb-5 text-slate-300 text-xs sm:text-sm font-light leading-relaxed border-t border-white/5 pt-3">
+                SDR qualifica leads inbound e agenda reuniões. Hunter prospecta ativamente o ICP com social selling e listas segmentadas. Closer conduz a reunião, quebra objeções com SPIN Selling e fecha o contrato. A Nexxus opera os três perfis integrados.
+              </div>
+            </div>
+
+            <!-- Botão Ver mais / Ver menos -->
+            <div class="pt-2 text-center">
+              <button type="button" id="faq-toggle-more-btn" onclick="toggleMoreFaqs()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-900/90 border border-slate-700 hover:border-nexxus-blue-500 text-slate-200 hover:text-white text-xs font-mono font-semibold uppercase tracking-wider transition-all">
+                <span id="faq-toggle-more-label">Ver mais 3 perguntas</span>
+                <iconify-icon id="faq-toggle-more-icon" icon="solar:alt-arrow-down-bold" class="text-nexxus-blue-400 text-sm transition-transform"></iconify-icon>
+              </button>
             </div>
 
           </div>
         </section>
 
-          <!-- Botão Ver mais / Ver menos -->
-          <div class="pt-2 text-center">
-            <button type="button" id="faq-toggle-more-btn" onclick="toggleMoreFaqs()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-900/90 border border-slate-700 hover:border-nexxus-blue-500 text-slate-200 hover:text-white text-xs font-mono font-semibold uppercase tracking-wider transition-all">
-              <span id="faq-toggle-more-label">Ver mais 3 perguntas</span>
-              <iconify-icon id="faq-toggle-more-icon" icon="solar:alt-arrow-down-bold" class="text-nexxus-blue-400 text-sm transition-transform"></iconify-icon>
-            </button>
-          </div>
-
-        <!-- DOBRA 10: FORMULÁRIO DE DIAGNÓSTICO COMERCIAL GRATUITO & CONTATO (BOX MAIOR COM EFEITO VIDRO) -->
-        <section id="contato"
-          class="scroll-mt-28 reveal p-4 sm:p-8 md:p-14 rounded-3xl glass-card-deep-blue relative overflow-hidden text-white">
-          <div class="hero-star hero-star-1 opacity-60 hidden md:block"></div>
-          <div class="hero-star hero-star-2 opacity-60 hidden md:block"></div>
-
-      <!-- DOBRA 10: CTA FINAL DE DIAGNÓSTICO (ABRE FORMULÁRIO EM MODAL LIMPO) -->
-      <section id="contato" class="scroll-mt-28 reveal p-6 sm:p-10 md:p-14 rounded-3xl glass-card-deep-blue relative overflow-hidden text-white">
+        <!-- DOBRA 10: CTA FINAL DE DIAGNÓSTICO (ABRE FORMULÁRIO EM MODAL LIMPO) -->
+        <section id="contato" class="scroll-mt-28 reveal p-6 sm:p-10 md:p-14 rounded-3xl glass-card-deep-blue relative overflow-hidden text-white">
         <div class="hero-star hero-star-1 opacity-60 hidden md:block"></div>
         <div class="hero-star hero-star-2 opacity-60 hidden md:block"></div>
 
@@ -2596,6 +2593,8 @@
           })();
       </script>
     </footer>
+
+  </div><!-- /MAIN WRAPPER -->
 
   <!-- POPUP MODAL: FORMULÁRIO DE DIAGNÓSTICO COMERCIAL GRATUITO -->
   <div id="diagnostico-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-xl z-50 hidden items-center justify-center p-3 sm:p-6 opacity-0 pointer-events-none transition-all duration-300">
