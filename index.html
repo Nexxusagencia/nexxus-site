@@ -751,65 +751,55 @@
 
     <!-- DOBRA 0: STICKY NAVIGATION HEADER -->
     <header class="sticky top-4 z-50 px-3 md:px-8 max-w-7xl mx-auto w-full">
-      <nav
-        class="glass-card rounded-full px-3.5 sm:px-4 md:px-6 py-2.5 sm:py-3.5 flex items-center justify-between shadow-2xl relative whitespace-nowrap">
+      <nav class="glass-card rounded-full px-3.5 sm:px-5 md:px-6 py-2.5 sm:py-3 flex items-center justify-between shadow-2xl relative whitespace-nowrap">
 
-        <!-- Brand Logo & Name & Badge (com margem à direita para desgrudar de 'Sobre') -->
-        <div class="flex items-center gap-2 sm:gap-3 shrink-0 mr-2 lg:mr-4 xl:mr-8">
+        <!-- Logo -->
+        <div class="flex items-center shrink-0">
           <a href="index.html" class="flex items-center gap-2.5 whitespace-nowrap">
-            <img src="nexxusagencia.com.br/assets/logo-nexxus-white-original-blue.png" alt="Nexxus"
-              class="h-6 sm:h-8 w-auto select-none">
-          </a>
-
-          <div
-            class="hidden 2xl:flex items-center gap-2 px-3 py-1 rounded-full bg-nexxus-blue-500/10 border border-nexxus-blue-500/30 text-nexxus-blue-400 text-xs font-semibold tracking-wide whitespace-nowrap">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-            <span class="whitespace-nowrap">Operação 20 Dias • SP</span>
-          </div>
-        </div>
-
-        <!-- Section Navigation Links -->
-        <div
-          class="hidden lg:flex items-center gap-3 xl:gap-5 text-xs xl:text-sm font-medium text-gray-300 whitespace-nowrap shrink-0 mr-2 xl:mr-4">
-          <a href="index.html" class="hover:text-nexxus-blue-400 transition-colors">Início</a>
-          <a href="sobre.html" class="hover:text-nexxus-blue-400 transition-colors">Sobre</a>
-          <a href="servicos.html" class="hover:text-nexxus-blue-400 transition-colors">Serviços</a>
-          <a href="blog.html" class="hover:text-nexxus-blue-400 transition-colors">Blog</a>
-          <a href="#diferenciais" class="hover:text-nexxus-blue-400 transition-colors">Diferenciais</a>
-          <a href="#metodo" class="hover:text-nexxus-blue-400 transition-colors">Método</a>
-          <a href="#pipeline-fluxo" class="hover:text-nexxus-blue-400 transition-colors">Pipeline</a>
-          <a href="#metricas" class="hover:text-nexxus-blue-400 transition-colors">Resultados</a>
-          <a href="links.html" class="hover:text-nexxus-blue-400 transition-colors">Links</a>
-          <a href="contato.html" class="hover:text-nexxus-blue-400 transition-colors">Contato</a>
-        </div>
-
-        <!-- Header CTA Button (Apenas WhatsApp) -->
-        <div class="flex items-center gap-2 sm:gap-3 shrink-0 ml-auto lg:pl-6">
-          <a href="https://wa.me/5511999999999?text=Ol%C3%A1%2C+gostaria+de+um+diagn%C3%B3stico+comercial"
-            target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-full bg-slate-900 border border-slate-700 hover:border-nexxus-blue-500 text-white text-xs font-semibold transition-all whitespace-nowrap shadow-glass-inset">
-            <iconify-icon icon="mdi:whatsapp" class="text-base text-emerald-400"></iconify-icon>
-            <span class="whitespace-nowrap text-white font-bold">WhatsApp</span>
+            <img src="nexxusagencia.com.br/assets/logo-nexxus-white-original-blue.png" alt="Nexxus" class="h-6 sm:h-8 w-auto select-none">
           </a>
         </div>
 
-        <!-- Botão Hambúrguer (Mobile) -->
-        <button id="mobile-menu-btn" type="button"
-          class="lg:hidden flex items-center justify-center w-10 h-10 rounded-full bg-slate-900 border border-slate-700 hover:border-nexxus-blue-500 text-white transition-all ml-3 shrink-0"
-          aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu-drawer" onclick="toggleMobileMenu()">
-          <span id="hamburger-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
-              stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </span>
-          <span id="close-icon" class="hidden">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
-              stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </span>
-        </button>
+        <!-- Links Principais (6 links centralizados) -->
+        <div class="hidden lg:flex items-center gap-6 xl:gap-8 text-xs xl:text-sm font-medium whitespace-nowrap mx-auto">
+          <a href="index.html" class="text-white font-semibold transition-colors">Início</a>
+          <a href="sobre.html" class="text-slate-300 hover:text-nexxus-blue-400 transition-colors">Sobre</a>
+          <a href="servicos.html" class="text-slate-300 hover:text-nexxus-blue-400 transition-colors">Serviços</a>
+          <a href="blog.html" class="text-slate-300 hover:text-nexxus-blue-400 transition-colors">Blog</a>
+          <a href="links.html" class="text-slate-300 hover:text-nexxus-blue-400 transition-colors">Links</a>
+          <a href="contato.html" class="text-slate-300 hover:text-nexxus-blue-400 transition-colors">Contato</a>
+        </div>
+
+        <!-- CTA Unificado + Botão Hambúrguer Mobile -->
+        <div class="flex items-center gap-2.5 sm:gap-3 shrink-0 ml-auto lg:ml-0">
+          <a href="https://wa.me/5511999999999?text=Ol%C3%A1%2C+gostaria+de+um+diagn%C3%B3stico+comercial" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-slate-900 border border-slate-700 hover:border-nexxus-mint-400 text-white text-xs font-bold transition-all whitespace-nowrap shadow-glass-inset">
+            <iconify-icon icon="mdi:whatsapp" class="text-base text-emerald-400 shrink-0"></iconify-icon>
+            <span>WhatsApp</span>
+          </a>
+
+          <!-- Botão Hambúrguer (Mobile) -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="lg:hidden flex items-center justify-center w-10 h-10 rounded-full bg-slate-900 border border-slate-700 hover:border-nexxus-blue-500 text-white transition-all shrink-0"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu-drawer"
+            onclick="toggleMobileMenu()"
+          >
+            <span id="hamburger-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+              </svg>
+            </span>
+            <span id="close-icon" class="hidden">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+
       </nav>
     </header>
     <!-- ============================================================
@@ -906,13 +896,6 @@
           <div class="absolute inset-0 bg-[#020611]/70 lg:bg-transparent"></div>
           <div class="absolute inset-0 bg-gradient-to-r from-[#020611] via-[#020611]/40 to-transparent"></div>
           <div class="absolute inset-0 bg-gradient-to-t from-[#020611] via-transparent to-transparent opacity-90"></div>
-
-          <!-- Floating Live Badge Top Right (Desktop apenas — evita corte sob o menu no mobile) -->
-          <div
-            class="hidden lg:flex absolute top-4 right-4 items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/10 text-white text-[11px] font-mono font-bold uppercase tracking-wider z-20 shadow-lg pointer-events-auto">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>OPERAÇÃO NEXXUS • 20 DIAS</span>
-          </div>
         </div>
 
         <!-- Hero Content Layout -->
@@ -922,9 +905,11 @@
           <div class="lg:col-span-7 xl:col-span-6 space-y-5 lg:space-y-6 text-left relative z-10">
 
             <!-- Eyebrow Badge -->
-            <div class="reveal inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-nexxus-blue-500/30 shadow-glass-inset backdrop-blur-md relative max-w-full">
+            <div
+              class="reveal inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-nexxus-blue-500/30 shadow-glass-inset backdrop-blur-md relative max-w-full">
               <span class="w-2 h-2 rounded-full bg-nexxus-blue-400 shrink-0"></span>
-              <span class="text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-nexxus-blue-400 font-mono truncate">
+              <span
+                class="text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-nexxus-blue-400 font-mono truncate">
                 <span class="sm:hidden">NEXXUS • OPERAÇÃO COMERCIAL B2B</span>
                 <span class="hidden sm:inline">NEXXUS // TERCEIRIZAÇÃO & ESTRUTURAÇÃO COMERCIAL B2B</span>
               </span>
@@ -950,15 +935,15 @@
             <div class="reveal flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-1">
               <!-- Main Action CTA Button (Mint Beam) -->
               <button type="button" onclick="openDiagnosticoModal()"
-                class="btn-beam w-full sm:w-auto justify-center relative group overflow-hidden px-6 sm:px-8 py-4 rounded-full bg-nexxus-mint-500 text-slate-950 font-bold text-xs md:text-sm uppercase tracking-wider shadow-btn-mint hover:shadow-glow-mint hover:scale-[1.03] active:scale-95 transition-all inline-flex items-center gap-2.5">
-                <span class="hidden sm:inline-flex rounded-full h-2.5 w-2.5 bg-slate-950"></span>
+                class="btn-beam w-full sm:w-auto justify-center relative group overflow-hidden px-6 xl:px-7 py-4 rounded-full bg-nexxus-mint-500 text-slate-950 font-bold text-xs md:text-sm uppercase tracking-wider shadow-btn-mint hover:shadow-glow-mint hover:scale-[1.03] active:scale-95 transition-all inline-flex items-center gap-2.5 whitespace-nowrap shrink-0">
+                <span class="hidden sm:inline-flex rounded-full h-2.5 w-2.5 bg-slate-950 shrink-0"></span>
                 <span>AGENDAR DIAGNÓSTICO GRÁTIS</span>
                 <iconify-icon icon="solar:arrow-right-linear" class="text-base text-slate-950 shrink-0"></iconify-icon>
               </button>
 
               <!-- Secondary CTA Button (ROI Calculator) -->
               <button type="button" onclick="openRoiModal()"
-                class="btn-conic-spin w-full sm:w-auto justify-center text-xs md:text-sm uppercase tracking-wider px-6 sm:px-8 py-3.5 sm:py-4">
+                class="btn-conic-spin w-full sm:w-auto justify-center text-xs md:text-sm uppercase tracking-wider px-6 xl:px-7 py-3.5 sm:py-4 whitespace-nowrap shrink-0">
                 <iconify-icon icon="solar:calculator-bold-duotone"
                   class="text-lg text-nexxus-mint-400 shrink-0"></iconify-icon>
                 <span>SIMULADOR DE ROI</span>
@@ -972,60 +957,62 @@
 
         </div>
 
-        <!-- Quick Metrics Grid (4 Bento Cards at Bottom - CAMADA EM FRENTE Á IMAGEM Z-20) -->
-        <div class="reveal grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 max-w-7xl mx-auto mt-5 lg:mt-6 relative z-20">
+          <!-- Quick Metrics Grid (4 Bento Cards at Bottom - CAMADA EM FRENTE Á IMAGEM Z-20) -->
           <div
-            class="glass-card glass-card-hover rounded-2xl p-3.5 sm:p-5 text-left relative overflow-hidden spotlight-card border border-nexxus-blue-500/20 bg-slate-950/85 backdrop-blur-md">
-            <div class="bc-corner bc-corner-tl"></div>
-            <div class="bc-corner bc-corner-br"></div>
+            class="reveal grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 max-w-7xl mx-auto mt-5 lg:mt-6 relative z-20">
             <div
-              class="text-2xl sm:text-3xl md:text-4xl font-bold text-nexxus-blue-500 tracking-tight mb-1 font-heading whitespace-nowrap">
-              <span class="counter-val" data-target="340" data-prefix="+" data-suffix="%">+340%</span>
+              class="glass-card glass-card-hover rounded-2xl p-3.5 sm:p-5 text-left relative overflow-hidden spotlight-card border border-nexxus-blue-500/20 bg-slate-950/85 backdrop-blur-md">
+              <div class="bc-corner bc-corner-tl"></div>
+              <div class="bc-corner bc-corner-br"></div>
+              <div
+                class="text-2xl sm:text-3xl md:text-4xl font-bold text-nexxus-blue-500 tracking-tight mb-1 font-heading whitespace-nowrap">
+                <span class="counter-val" data-target="340" data-prefix="+" data-suffix="%">+340%</span>
+              </div>
+              <div class="text-[11px] sm:text-xs font-bold uppercase text-white tracking-wider font-heading">ROI Médio
+              </div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Campanhas & Prospecção</div>
             </div>
-            <div class="text-[11px] sm:text-xs font-bold uppercase text-white tracking-wider font-heading">ROI Médio
-            </div>
-            <div class="text-[11px] text-slate-400 mt-0.5">Campanhas & Prospecção</div>
-          </div>
 
-          <div
-            class="glass-card glass-card-hover rounded-2xl p-3.5 sm:p-5 text-left relative overflow-hidden spotlight-card border border-nexxus-blue-500/20 bg-slate-950/85 backdrop-blur-md">
-            <div class="bc-corner bc-corner-tl"></div>
-            <div class="bc-corner bc-corner-br"></div>
             <div
-              class="text-2xl sm:text-3xl md:text-4xl font-bold text-nexxus-mint-400 tracking-tight mb-1 font-heading whitespace-nowrap">
-              <span class="counter-val" data-target="99.9" data-suffix="%" data-decimals="1">99.9%</span>
+              class="glass-card glass-card-hover rounded-2xl p-3.5 sm:p-5 text-left relative overflow-hidden spotlight-card border border-nexxus-blue-500/20 bg-slate-950/85 backdrop-blur-md">
+              <div class="bc-corner bc-corner-tl"></div>
+              <div class="bc-corner bc-corner-br"></div>
+              <div
+                class="text-2xl sm:text-3xl md:text-4xl font-bold text-nexxus-mint-400 tracking-tight mb-1 font-heading whitespace-nowrap">
+                <span class="counter-val" data-target="99.9" data-suffix="%" data-decimals="1">99.9%</span>
+              </div>
+              <div class="text-[11px] sm:text-xs font-bold uppercase text-white tracking-wider font-heading">
+                Previsibilidade</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Governança por Dados</div>
             </div>
-            <div class="text-[11px] sm:text-xs font-bold uppercase text-white tracking-wider font-heading">
-              Previsibilidade</div>
-            <div class="text-[11px] text-slate-400 mt-0.5">Governança por Dados</div>
-          </div>
 
-          <div
-            class="glass-card glass-card-hover rounded-2xl p-3.5 sm:p-5 text-left relative overflow-hidden spotlight-card border border-nexxus-blue-500/20 bg-slate-950/85 backdrop-blur-md">
-            <div class="bc-corner bc-corner-tl"></div>
-            <div class="bc-corner bc-corner-br"></div>
             <div
-              class="text-2xl sm:text-3xl md:text-4xl font-bold text-nexxus-blue-500 tracking-tight mb-1 font-heading whitespace-nowrap">
-              <span class="counter-val" data-target="20" data-suffix=" Dias">20 Dias</span>
+              class="glass-card glass-card-hover rounded-2xl p-3.5 sm:p-5 text-left relative overflow-hidden spotlight-card border border-nexxus-blue-500/20 bg-slate-950/85 backdrop-blur-md">
+              <div class="bc-corner bc-corner-tl"></div>
+              <div class="bc-corner bc-corner-br"></div>
+              <div
+                class="text-2xl sm:text-3xl md:text-4xl font-bold text-nexxus-blue-500 tracking-tight mb-1 font-heading whitespace-nowrap">
+                <span class="counter-val" data-target="20" data-suffix=" Dias">20 Dias</span>
+              </div>
+              <div class="text-[11px] sm:text-xs font-bold uppercase text-white tracking-wider font-heading">
+                Go-To-Market
+              </div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Operação no Ar</div>
             </div>
-            <div class="text-[11px] sm:text-xs font-bold uppercase text-white tracking-wider font-heading">Go-To-Market
-            </div>
-            <div class="text-[11px] text-slate-400 mt-0.5">Operação no Ar</div>
-          </div>
 
-          <div
-            class="glass-card glass-card-hover rounded-2xl p-3.5 sm:p-5 text-left relative overflow-hidden spotlight-card border border-nexxus-blue-500/20 bg-slate-950/85 backdrop-blur-md">
-            <div class="bc-corner bc-corner-tl"></div>
-            <div class="bc-corner bc-corner-br"></div>
             <div
-              class="text-2xl sm:text-3xl md:text-4xl font-bold text-nexxus-mint-400 tracking-tight mb-1 font-heading whitespace-nowrap">
-              <span class="counter-val" data-target="50" data-prefix="R$ " data-suffix="M+">R$ 50M+</span>
+              class="glass-card glass-card-hover rounded-2xl p-3.5 sm:p-5 text-left relative overflow-hidden spotlight-card border border-nexxus-blue-500/20 bg-slate-950/85 backdrop-blur-md">
+              <div class="bc-corner bc-corner-tl"></div>
+              <div class="bc-corner bc-corner-br"></div>
+              <div
+                class="text-2xl sm:text-3xl md:text-4xl font-bold text-nexxus-mint-400 tracking-tight mb-1 font-heading whitespace-nowrap">
+                <span class="counter-val" data-target="50" data-prefix="R$ " data-suffix="M+">R$ 50M+</span>
+              </div>
+              <div class="text-[11px] sm:text-xs font-bold uppercase text-white tracking-wider font-heading">Pipeline
+                Gerado</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Em Vendas B2B</div>
             </div>
-            <div class="text-[11px] sm:text-xs font-bold uppercase text-white tracking-wider font-heading">Pipeline
-              Gerado</div>
-            <div class="text-[11px] text-slate-400 mt-0.5">Em Vendas B2B</div>
           </div>
-        </div>
       </section>
 
       <!-- DOBRA 2: MARQUEE / TICKER CONTINUO -->
@@ -1167,14 +1154,14 @@
                     class="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-slate-950/90 via-slate-950/60 to-transparent z-20 pointer-events-none text-left">
                     <div class="text-[11px] font-bold text-white font-heading uppercase tracking-wide">Operação Nexxus
                       BPO</div>
-                    <div class="text-[10px] text-nexxus-mint-400 font-mono mt-0.5">▶ Toque para assistir</div>
+                    <div class="text-[10px] text-nexxus-mint-400 font-mono mt-0.5">▶ Assistir vídeo</div>
                   </div>
                 </div>
               </div>
             </div>
 
             <!-- COLUNA 3: TEXTO + CARDS 01 & 02 + BOTÃO CTA (lg:col-span-4) -->
-            <div class="order-1 lg:order-3 lg:col-span-4 space-y-5 text-left">
+            <div class="order-1 lg:order-3 lg:col-span-4 lg:self-center space-y-5 text-left">
 
               <p class="text-slate-700 font-normal text-[15px] sm:text-lg leading-relaxed">
                 A <strong class="text-slate-950 font-bold">Nexxus</strong> é uma agência de vendas B2B no Edifício
@@ -1427,14 +1414,14 @@
             <!-- Grid com 2 Soluções em Estilo DS try-solutions-section -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 max-w-6xl mx-auto relative z-10">
 
-              <!-- Solução 1: Terceirização Comercial Nexxus -->
+              <!-- Solução 1: Terceirização Comercial Nexxus (Destaque Recomendado) -->
               <div id="cmp-card-nexxus"
-                class="solution-card bg-white/95 border border-nexxus-blue-500/30 lg:border-slate-200/90 rounded-3xl p-6 sm:p-8 md:p-10 shadow-lg relative overflow-hidden flex flex-col justify-between group hover:shadow-2xl hover:border-nexxus-blue-500/40 backdrop-blur-sm transition-all duration-300">
+                class="solution-card bg-gradient-to-b from-nexxus-blue-500/[0.04] to-white border-2 border-nexxus-blue-500/80 rounded-3xl p-6 sm:p-8 md:p-10 shadow-xl relative overflow-hidden flex flex-col justify-between group hover:shadow-2xl backdrop-blur-sm transition-all duration-300">
 
-                <div class="relative z-10 text-center flex flex-col items-center">
+                <div class="relative z-10 text-center flex flex-col items-center h-full flex-1">
                   <span
-                    class="inline-block px-3.5 py-1 rounded-full bg-nexxus-blue-500/10 border border-nexxus-blue-500/30 text-nexxus-blue-600 text-[11px] sm:text-xs font-mono font-bold tracking-wider uppercase mb-4 sm:mb-6 shadow-sm">
-                    Operação Nexxus · Sem Rescisão
+                    class="inline-block px-3.5 py-1 rounded-full bg-nexxus-blue-600 text-white text-[11px] sm:text-xs font-mono font-bold tracking-wider uppercase mb-4 sm:mb-6 shadow-sm">
+                    Recomendado · Sem Rescisão
                   </span>
 
                   <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-slate-950 uppercase font-heading mb-2">
@@ -1470,27 +1457,27 @@
                     </li>
                   </ul>
 
-                  <a href="#contato"
-                    class="w-full sm:w-auto text-center px-8 py-3.5 rounded-full bg-slate-950 text-white font-bold text-xs uppercase tracking-wider transition-all hover:bg-nexxus-blue-600 hover:scale-105 shadow-md">
+                  <button type="button" onclick="openDiagnosticoModal()"
+                    class="mt-auto w-full sm:w-auto text-center px-8 py-3.5 rounded-full bg-nexxus-blue-600 text-white font-bold text-xs uppercase tracking-wider transition-all hover:bg-nexxus-blue-700 hover:scale-105 shadow-btn-blue">
                     Solicitar Proposta
-                  </a>
+                  </button>
                 </div>
               </div>
 
               <!-- Solução 2: Contratação Interna (CLT / PJ) -->
               <div id="cmp-card-clt"
-                class="hidden lg:flex solution-card bg-white/95 border border-slate-200/90 rounded-3xl p-6 sm:p-8 md:p-10 shadow-lg relative overflow-hidden flex-col justify-between group hover:shadow-2xl backdrop-blur-sm transition-all duration-300">
+                class="hidden lg:flex solution-card bg-slate-50/80 border border-slate-200/90 rounded-3xl p-6 sm:p-8 md:p-10 shadow-sm relative overflow-hidden flex-col justify-between group transition-all duration-300">
 
-                <div class="relative z-10 text-center flex flex-col items-center">
+                <div class="relative z-10 text-center flex flex-col items-center h-full flex-1">
                   <span
-                    class="inline-block px-3.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-[11px] sm:text-xs font-mono font-bold tracking-wider uppercase mb-4 sm:mb-6 shadow-sm">
+                    class="inline-block px-3.5 py-1 rounded-full bg-slate-200/80 border border-slate-300/70 text-slate-600 text-[11px] sm:text-xs font-mono font-bold tracking-wider uppercase mb-4 sm:mb-6">
                     Modelo Tradicional Interno
                   </span>
 
-                  <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-slate-950 uppercase font-heading mb-2">
+                  <h3 class="text-xl sm:text-2xl md:text-3xl font-bold text-slate-800 uppercase font-heading mb-2">
                     Contratação Interna (CLT / PJ)
                   </h3>
-                  <p class="text-slate-600 text-sm md:text-base font-normal mb-6 sm:mb-8 max-w-md leading-relaxed">
+                  <p class="text-slate-500 text-sm md:text-base font-normal mb-6 sm:mb-8 max-w-md leading-relaxed">
                     Recrutamento demorado (60 a 90 dias), alto risco de turnover e necessidade de criar playbooks do
                     zero.
                   </p>
@@ -1521,10 +1508,11 @@
                     </li>
                   </ul>
 
-                  <a href="#contato"
-                    class="hidden lg:inline-block px-8 py-3.5 rounded-full bg-white border border-slate-300 text-slate-900 font-bold text-xs uppercase tracking-wider transition-all hover:bg-slate-100 hover:scale-105 shadow-sm">
-                    Entender Comparativo
-                  </a>
+                  <button type="button" onclick="openRoiModal()"
+                    class="mt-auto hidden lg:inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white border border-slate-300 text-slate-700 font-bold text-xs uppercase tracking-wider transition-all hover:border-nexxus-blue-500 hover:text-nexxus-blue-600 shadow-sm">
+                    <iconify-icon icon="solar:calculator-bold-duotone" class="text-base text-nexxus-blue-600"></iconify-icon>
+                    <span>Simular Custo & ROI</span>
+                  </button>
                 </div>
               </div>
 
@@ -1587,7 +1575,7 @@
 
             <!-- Etapa 01: Arquitetura Comercial -->
             <div
-              class="method-step relative z-10 flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-8 md:mb-16 group rounded-2xl md:rounded-none bg-slate-900/60 md:bg-transparent border border-white/10 md:border-0 p-4 md:p-0">
+              class="method-step relative z-10 flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-8 md:mb-20 group rounded-2xl md:rounded-none bg-slate-900/60 md:bg-transparent border border-white/10 md:border-0 p-4 md:p-0">
               <div class="w-full md:w-1/2 md:pr-14 md:text-right">
                 <button type="button" onclick="toggleMethodStep(1)"
                   class="w-full flex items-center justify-between gap-3 md:block text-left md:text-right focus:outline-none">
@@ -1633,7 +1621,7 @@
 
             <!-- Etapa 02: Funil & CRM Kommo (DOM: título primeiro, visual alternado em md+) -->
             <div
-              class="method-step relative z-10 flex flex-col md:flex-row-reverse items-start md:items-center gap-4 md:gap-8 md:mb-16 group rounded-2xl md:rounded-none bg-slate-900/60 md:bg-transparent border border-white/10 md:border-0 p-4 md:p-0">
+              class="method-step relative z-10 flex flex-col md:flex-row-reverse items-start md:items-center gap-4 md:gap-8 md:mb-20 group rounded-2xl md:rounded-none bg-slate-900/60 md:bg-transparent border border-white/10 md:border-0 p-4 md:p-0">
               <div class="w-full md:w-1/2 md:pl-14 text-left">
                 <button type="button" onclick="toggleMethodStep(2)"
                   class="w-full flex items-center justify-between gap-3 md:block text-left focus:outline-none">
@@ -1657,7 +1645,7 @@
               </div>
               <div id="method-body-2" class="hidden md:block md:w-1/2 md:pr-14 w-full">
                 <div
-                  class="spotlight-card glass-card p-4 sm:p-6 rounded-2xl border border-nexxus-mint-500/20 shadow-2xl flex items-start sm:items-center gap-3.5 sm:gap-4 hover:border-nexxus-mint-500/50 transition-all duration-300 md:flex-row-reverse">
+                  class="spotlight-card glass-card p-4 sm:p-6 rounded-2xl border border-nexxus-mint-500/20 shadow-2xl flex items-start sm:items-center gap-3.5 sm:gap-4 hover:border-nexxus-mint-500/50 transition-all duration-300">
                   <div
                     class="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-nexxus-mint-500/20 flex items-center justify-center border border-nexxus-mint-500/40 shadow-glow-mint shrink-0 group-hover:scale-110 transition-transform duration-300">
                     <svg class="w-5 h-5 sm:w-7 sm:h-7 text-nexxus-mint-400 drop-shadow-[0_0_8px_rgba(37,201,181,0.8)]"
@@ -1668,7 +1656,7 @@
                     </svg>
                   </div>
                   <ul
-                    class="flex-1 text-xs text-slate-200 md:text-slate-300 space-y-1.5 sm:space-y-2 font-light list-disc md:list-none pl-4 md:pl-0 marker:text-nexxus-mint-400 text-left md:text-right md:pr-2">
+                    class="flex-1 text-xs text-slate-200 md:text-slate-300 space-y-1.5 sm:space-y-2 font-light list-disc pl-4 marker:text-nexxus-mint-400 text-left">
                     <li>Configuração e parametrização do CRM Kommo</li>
                     <li>Gatilhos automatizados por etapa de oportunidade</li>
                     <li>Checklists rigorosos de passagem de bastão</li>
@@ -1679,7 +1667,7 @@
 
             <!-- Etapa 03: Cadência D1-D12 -->
             <div
-              class="method-step relative z-10 flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-8 md:mb-16 group rounded-2xl md:rounded-none bg-slate-900/60 md:bg-transparent border border-white/10 md:border-0 p-4 md:p-0">
+              class="method-step relative z-10 flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-8 md:mb-20 group rounded-2xl md:rounded-none bg-slate-900/60 md:bg-transparent border border-white/10 md:border-0 p-4 md:p-0">
               <div class="w-full md:w-1/2 md:pr-14 md:text-right">
                 <button type="button" onclick="toggleMethodStep(3)"
                   class="w-full flex items-center justify-between gap-3 md:block text-left md:text-right focus:outline-none">
@@ -1725,7 +1713,7 @@
 
             <!-- Etapa 04: Time Especializado -->
             <div
-              class="method-step relative z-10 flex flex-col md:flex-row-reverse items-start md:items-center gap-4 md:gap-8 md:mb-16 group rounded-2xl md:rounded-none bg-slate-900/60 md:bg-transparent border border-white/10 md:border-0 p-4 md:p-0">
+              class="method-step relative z-10 flex flex-col md:flex-row-reverse items-start md:items-center gap-4 md:gap-8 md:mb-20 group rounded-2xl md:rounded-none bg-slate-900/60 md:bg-transparent border border-white/10 md:border-0 p-4 md:p-0">
               <div class="w-full md:w-1/2 md:pl-14 text-left">
                 <button type="button" onclick="toggleMethodStep(4)"
                   class="w-full flex items-center justify-between gap-3 md:block text-left focus:outline-none">
@@ -1749,7 +1737,7 @@
               </div>
               <div id="method-body-4" class="hidden md:block md:w-1/2 md:pr-14 w-full">
                 <div
-                  class="spotlight-card glass-card p-4 sm:p-6 rounded-2xl border border-nexxus-blue-600/30 shadow-2xl flex items-start sm:items-center gap-3.5 sm:gap-4 hover:border-nexxus-blue-500/50 transition-all duration-300 md:flex-row-reverse">
+                  class="spotlight-card glass-card p-4 sm:p-6 rounded-2xl border border-nexxus-blue-600/30 shadow-2xl flex items-start sm:items-center gap-3.5 sm:gap-4 hover:border-nexxus-blue-500/50 transition-all duration-300">
                   <div
                     class="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-nexxus-blue-600/20 flex items-center justify-center border border-nexxus-blue-500/40 shadow-glow-blue shrink-0 group-hover:scale-110 transition-transform duration-300">
                     <svg class="w-5 h-5 sm:w-7 sm:h-7 text-nexxus-blue-300 drop-shadow-[0_0_8px_rgba(1,117,239,0.8)]"
@@ -1760,7 +1748,7 @@
                     </svg>
                   </div>
                   <ul
-                    class="flex-1 text-xs text-slate-200 md:text-slate-300 space-y-1.5 sm:space-y-2 font-light list-disc md:list-none pl-4 md:pl-0 marker:text-nexxus-blue-400 text-left md:text-right md:pr-2">
+                    class="flex-1 text-xs text-slate-200 md:text-slate-300 space-y-1.5 sm:space-y-2 font-light list-disc pl-4 marker:text-nexxus-blue-400 text-left">
                     <li>Alocação de SDRs para qualificação inicial</li>
                     <li>Hunters focados em abertura de novas contas</li>
                     <li>Closers especialistas em negociação e fechamento</li>
@@ -1771,7 +1759,7 @@
 
             <!-- Etapa 05: Prospecção & SPIN Selling -->
             <div
-              class="method-step relative z-10 flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-8 md:mb-16 group rounded-2xl md:rounded-none bg-slate-900/60 md:bg-transparent border border-white/10 md:border-0 p-4 md:p-0">
+              class="method-step relative z-10 flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-8 md:mb-20 group rounded-2xl md:rounded-none bg-slate-900/60 md:bg-transparent border border-white/10 md:border-0 p-4 md:p-0">
               <div class="w-full md:w-1/2 md:pr-14 md:text-right">
                 <button type="button" onclick="toggleMethodStep(5)"
                   class="w-full flex items-center justify-between gap-3 md:block text-left md:text-right focus:outline-none">
@@ -1836,13 +1824,13 @@
               </div>
               <div id="method-body-6" class="hidden md:block md:w-1/2 md:pr-14 w-full">
                 <div
-                  class="spotlight-card glass-card p-4 sm:p-6 rounded-2xl border border-emerald-500/30 shadow-2xl flex items-start sm:items-center gap-3.5 sm:gap-4 hover:border-emerald-400/50 transition-all duration-300 md:flex-row-reverse">
+                  class="spotlight-card glass-card p-4 sm:p-6 rounded-2xl border border-emerald-500/30 shadow-2xl flex items-start sm:items-center gap-3.5 sm:gap-4 hover:border-emerald-400/50 transition-all duration-300">
                   <div
                     class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-400 border border-emerald-400/30 shadow-[0_0_15px_rgba(16,185,129,0.3)] shrink-0">
                     <iconify-icon icon="solar:graph-up-bold-duotone" class="text-xl sm:text-2xl"></iconify-icon>
                   </div>
                   <ul
-                    class="flex-1 text-xs text-slate-200 md:text-slate-300 space-y-1.5 sm:space-y-2 font-light list-disc md:list-none pl-4 md:pl-0 marker:text-emerald-400 text-left md:text-right md:pr-2">
+                    class="flex-1 text-xs text-slate-200 md:text-slate-300 space-y-1.5 sm:space-y-2 font-light list-disc pl-4 marker:text-emerald-400 text-left">
                     <li>Dashboards em tempo real de reuniões e pipeline</li>
                     <li>Reuniões semanais de governança e alinhamento</li>
                     <li>Otimização contínua de taxas de conversão</li>
@@ -2083,7 +2071,7 @@
             <div class="text-xs font-mono text-nexxus-mint-400 font-bold uppercase tracking-widest">Garantia &
               Performance</div>
             <h2 class="text-2xl sm:text-3xl md:text-5xl font-bold text-white uppercase">
-              Pilares que Sustentam a <span class="text-nexxus-blue-500">Nossa Entrega</span>
+              Pilares que Sustentam a <span class="text-nexxus-blue-500 whitespace-nowrap">Nossa Entrega</span>
             </h2>
           </div>
 
@@ -2330,7 +2318,8 @@
         <!-- DOBRA 9: PERGUNTAS FREQUENTES (FAQ COMPACTO COM "VER MAIS") -->
         <section id="faq" class="scroll-mt-28 reveal">
           <div class="text-center max-w-3xl mx-auto mb-8 md:mb-12 space-y-2.5 sm:space-y-3">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-nexxus-mint-500/10 border border-nexxus-mint-500/30 text-nexxus-mint-400 text-xs font-bold font-mono uppercase tracking-wider">
+            <div
+              class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-nexxus-mint-500/10 border border-nexxus-mint-500/30 text-nexxus-mint-400 text-xs font-bold font-mono uppercase tracking-wider">
               <iconify-icon icon="solar:question-circle-bold" class="text-sm"></iconify-icon>
               Tire Suas Dúvidas
             </div>
@@ -2346,73 +2335,113 @@
 
             <!-- FAQ Item 1 (Top 3 - sempre visível) -->
             <div class="glass-card rounded-2xl overflow-hidden border border-white/10 transition-colors">
-              <button type="button" onclick="toggleFaq(1)" class="w-full px-4 py-4 sm:px-6 sm:py-5 text-left flex items-center justify-between gap-3 focus:outline-none">
-                <span class="text-sm sm:text-base font-semibold text-white normal-case">Devo contratar um vendedor CLT, PJ ou terceirizar o comercial?</span>
-                <span id="faq-icon-1" class="w-7 h-7 rounded-full bg-nexxus-blue-500/20 text-nexxus-blue-400 flex items-center justify-center text-base font-bold shrink-0">+</span>
+              <button type="button" onclick="toggleFaq(1)"
+                class="w-full px-4 py-4 sm:px-6 sm:py-5 text-left flex items-center justify-between gap-3 focus:outline-none">
+                <span class="text-sm sm:text-base font-semibold text-white normal-case">Devo contratar um vendedor CLT,
+                  PJ ou terceirizar o comercial?</span>
+                <span id="faq-icon-1"
+                  class="w-7 h-7 rounded-full bg-nexxus-blue-500/20 text-nexxus-blue-400 flex items-center justify-center text-base font-bold shrink-0">+</span>
               </button>
-              <div id="faq-answer-1" class="hidden px-4 pb-4 sm:px-6 sm:pb-5 text-slate-300 text-xs sm:text-sm font-light leading-relaxed border-t border-white/5 pt-3">
-                Contratar um vendedor CLT ou PJ expõe a empresa ao risco de turnover, alto custo de onboarding e meses sem resultado. A terceirização comercial entrega uma squad completa (SDR, Hunter e Closer) operando em até 20 dias, com método já validado, sem você precisar selecionar, treinar ou gerenciar o time.
+              <div id="faq-answer-1"
+                class="hidden px-4 pb-4 sm:px-6 sm:pb-5 text-slate-300 text-xs sm:text-sm font-light leading-relaxed border-t border-white/5 pt-3">
+                Contratar um vendedor CLT ou PJ expõe a empresa ao risco de turnover, alto custo de onboarding e meses
+                sem resultado. A terceirização comercial entrega uma squad completa (SDR, Hunter e Closer) operando em
+                até 20 dias, com método já validado, sem você precisar selecionar, treinar ou gerenciar o time.
               </div>
             </div>
 
             <!-- FAQ Item 5 (Top 3 - sempre visível) -->
             <div class="glass-card rounded-2xl overflow-hidden border border-white/10 transition-colors">
-              <button type="button" onclick="toggleFaq(5)" class="w-full px-4 py-4 sm:px-6 sm:py-5 text-left flex items-center justify-between gap-3 focus:outline-none">
-                <span class="text-sm sm:text-base font-semibold text-white normal-case">Em quanto tempo vejo resultado com a Nexxus?</span>
-                <span id="faq-icon-5" class="w-7 h-7 rounded-full bg-nexxus-blue-500/20 text-nexxus-blue-400 flex items-center justify-center text-base font-bold shrink-0">+</span>
+              <button type="button" onclick="toggleFaq(5)"
+                class="w-full px-4 py-4 sm:px-6 sm:py-5 text-left flex items-center justify-between gap-3 focus:outline-none">
+                <span class="text-sm sm:text-base font-semibold text-white normal-case">Em quanto tempo vejo resultado
+                  com a Nexxus?</span>
+                <span id="faq-icon-5"
+                  class="w-7 h-7 rounded-full bg-nexxus-blue-500/20 text-nexxus-blue-400 flex items-center justify-center text-base font-bold shrink-0">+</span>
               </button>
-              <div id="faq-answer-5" class="hidden px-4 pb-4 sm:px-6 sm:pb-5 text-slate-300 text-xs sm:text-sm font-light leading-relaxed border-t border-white/5 pt-3">
-                A operação sai do zero e está no ar em 20 dias: diagnóstico e arquitetura (dias 1 a 7), montagem e treinamento do time (dias 8 a 14) e operação ativa gerando leads qualificados (dias 15 a 20). Os primeiros resultados mensuráveis aparecem já no primeiro mês.
+              <div id="faq-answer-5"
+                class="hidden px-4 pb-4 sm:px-6 sm:pb-5 text-slate-300 text-xs sm:text-sm font-light leading-relaxed border-t border-white/5 pt-3">
+                A operação sai do zero e está no ar em 20 dias: diagnóstico e arquitetura (dias 1 a 7), montagem e
+                treinamento do time (dias 8 a 14) e operação ativa gerando leads qualificados (dias 15 a 20). Os
+                primeiros resultados mensuráveis aparecem já no primeiro mês.
               </div>
             </div>
 
             <!-- FAQ Item 6 (Top 3 - sempre visível) -->
             <div class="glass-card rounded-2xl overflow-hidden border border-white/10 transition-colors">
-              <button type="button" onclick="toggleFaq(6)" class="w-full px-4 py-4 sm:px-6 sm:py-5 text-left flex items-center justify-between gap-3 focus:outline-none">
-                <span class="text-sm sm:text-base font-semibold text-white normal-case">Qual é o investimento para terceirização comercial?</span>
-                <span id="faq-icon-6" class="w-7 h-7 rounded-full bg-nexxus-blue-500/20 text-nexxus-blue-400 flex items-center justify-center text-base font-bold shrink-0">+</span>
+              <button type="button" onclick="toggleFaq(6)"
+                class="w-full px-4 py-4 sm:px-6 sm:py-5 text-left flex items-center justify-between gap-3 focus:outline-none">
+                <span class="text-sm sm:text-base font-semibold text-white normal-case">Qual é o investimento para
+                  terceirização comercial?</span>
+                <span id="faq-icon-6"
+                  class="w-7 h-7 rounded-full bg-nexxus-blue-500/20 text-nexxus-blue-400 flex items-center justify-center text-base font-bold shrink-0">+</span>
               </button>
-              <div id="faq-answer-6" class="hidden px-4 pb-4 sm:px-6 sm:pb-5 text-slate-300 text-xs sm:text-sm font-light leading-relaxed border-t border-white/5 pt-3">
-                O investimento varia conforme o escopo: tamanho da squad, canais de prospecção e complexidade do ciclo de venda. A Nexxus faz um diagnóstico gratuito para apresentar a proposta personalizada.
+              <div id="faq-answer-6"
+                class="hidden px-4 pb-4 sm:px-6 sm:pb-5 text-slate-300 text-xs sm:text-sm font-light leading-relaxed border-t border-white/5 pt-3">
+                O investimento varia conforme o escopo: tamanho da squad, canais de prospecção e complexidade do ciclo
+                de venda. A Nexxus faz um diagnóstico gratuito para apresentar a proposta personalizada.
               </div>
             </div>
 
             <!-- Perguntas extras (ocultas até clicar em "Ver mais 3 perguntas") -->
-            <div class="faq-extra-item hidden glass-card rounded-2xl overflow-hidden border border-white/10 transition-colors">
-              <button type="button" onclick="toggleFaq(2)" class="w-full px-4 py-4 sm:px-6 sm:py-5 text-left flex items-center justify-between gap-3 focus:outline-none">
-                <span class="text-sm sm:text-base font-semibold text-white normal-case">O que é terceirização comercial (BPO de vendas)?</span>
-                <span id="faq-icon-2" class="w-7 h-7 rounded-full bg-nexxus-blue-500/20 text-nexxus-blue-400 flex items-center justify-center text-base font-bold shrink-0">+</span>
+            <div
+              class="faq-extra-item hidden glass-card rounded-2xl overflow-hidden border border-white/10 transition-colors">
+              <button type="button" onclick="toggleFaq(2)"
+                class="w-full px-4 py-4 sm:px-6 sm:py-5 text-left flex items-center justify-between gap-3 focus:outline-none">
+                <span class="text-sm sm:text-base font-semibold text-white normal-case">O que é terceirização comercial
+                  (BPO de vendas)?</span>
+                <span id="faq-icon-2"
+                  class="w-7 h-7 rounded-full bg-nexxus-blue-500/20 text-nexxus-blue-400 flex items-center justify-center text-base font-bold shrink-0">+</span>
               </button>
-              <div id="faq-answer-2" class="hidden px-4 pb-4 sm:px-6 sm:pb-5 text-slate-300 text-xs sm:text-sm font-light leading-relaxed border-t border-white/5 pt-3">
-                Terceirização comercial (BPO de vendas) é quando uma equipe especializada assume a operação comercial da sua empresa: prospectando, qualificando e fechando negócios com método, dados e governança. A Nexxus coloca a operação no ar em 20 dias.
+              <div id="faq-answer-2"
+                class="hidden px-4 pb-4 sm:px-6 sm:pb-5 text-slate-300 text-xs sm:text-sm font-light leading-relaxed border-t border-white/5 pt-3">
+                Terceirização comercial (BPO de vendas) é quando uma equipe especializada assume a operação comercial da
+                sua empresa: prospectando, qualificando e fechando negócios com método, dados e governança. A Nexxus
+                coloca a operação no ar em 20 dias.
               </div>
             </div>
 
-            <div class="faq-extra-item hidden glass-card rounded-2xl overflow-hidden border border-white/10 transition-colors">
-              <button type="button" onclick="toggleFaq(3)" class="w-full px-4 py-4 sm:px-6 sm:py-5 text-left flex items-center justify-between gap-3 focus:outline-none">
-                <span class="text-sm sm:text-base font-semibold text-white normal-case">Como estruturar uma equipe de vendas B2B do zero?</span>
-                <span id="faq-icon-3" class="w-7 h-7 rounded-full bg-nexxus-blue-500/20 text-nexxus-blue-400 flex items-center justify-center text-base font-bold shrink-0">+</span>
+            <div
+              class="faq-extra-item hidden glass-card rounded-2xl overflow-hidden border border-white/10 transition-colors">
+              <button type="button" onclick="toggleFaq(3)"
+                class="w-full px-4 py-4 sm:px-6 sm:py-5 text-left flex items-center justify-between gap-3 focus:outline-none">
+                <span class="text-sm sm:text-base font-semibold text-white normal-case">Como estruturar uma equipe de
+                  vendas B2B do zero?</span>
+                <span id="faq-icon-3"
+                  class="w-7 h-7 rounded-full bg-nexxus-blue-500/20 text-nexxus-blue-400 flex items-center justify-center text-base font-bold shrink-0">+</span>
               </button>
-              <div id="faq-answer-3" class="hidden px-4 pb-4 sm:px-6 sm:pb-5 text-slate-300 text-xs sm:text-sm font-light leading-relaxed border-t border-white/5 pt-3">
-                Exige: 1) Definir o ICP, 2) Desenhar o funil e o CRM, 3) Criar o playbook com cadência D1-D12, 4) Alocar os papéis certos (SDR, Hunter, Closer) e 5) Implantar gestão por dados. A Nexxus entrega essa estrutura completa em até 20 dias.
+              <div id="faq-answer-3"
+                class="hidden px-4 pb-4 sm:px-6 sm:pb-5 text-slate-300 text-xs sm:text-sm font-light leading-relaxed border-t border-white/5 pt-3">
+                Exige: 1) Definir o ICP, 2) Desenhar o funil e o CRM, 3) Criar o playbook com cadência D1-D12, 4) Alocar
+                os papéis certos (SDR, Hunter, Closer) e 5) Implantar gestão por dados. A Nexxus entrega essa estrutura
+                completa em até 20 dias.
               </div>
             </div>
 
-            <div class="faq-extra-item hidden glass-card rounded-2xl overflow-hidden border border-white/10 transition-colors">
-              <button type="button" onclick="toggleFaq(4)" class="w-full px-4 py-4 sm:px-6 sm:py-5 text-left flex items-center justify-between gap-3 focus:outline-none">
-                <span class="text-sm sm:text-base font-semibold text-white normal-case">O que faz um SDR, Hunter e Closer?</span>
-                <span id="faq-icon-4" class="w-7 h-7 rounded-full bg-nexxus-blue-500/20 text-nexxus-blue-400 flex items-center justify-center text-base font-bold shrink-0">+</span>
+            <div
+              class="faq-extra-item hidden glass-card rounded-2xl overflow-hidden border border-white/10 transition-colors">
+              <button type="button" onclick="toggleFaq(4)"
+                class="w-full px-4 py-4 sm:px-6 sm:py-5 text-left flex items-center justify-between gap-3 focus:outline-none">
+                <span class="text-sm sm:text-base font-semibold text-white normal-case">O que faz um SDR, Hunter e
+                  Closer?</span>
+                <span id="faq-icon-4"
+                  class="w-7 h-7 rounded-full bg-nexxus-blue-500/20 text-nexxus-blue-400 flex items-center justify-center text-base font-bold shrink-0">+</span>
               </button>
-              <div id="faq-answer-4" class="hidden px-4 pb-4 sm:px-6 sm:pb-5 text-slate-300 text-xs sm:text-sm font-light leading-relaxed border-t border-white/5 pt-3">
-                SDR qualifica leads inbound e agenda reuniões. Hunter prospecta ativamente o ICP com social selling e listas segmentadas. Closer conduz a reunião, quebra objeções com SPIN Selling e fecha o contrato. A Nexxus opera os três perfis integrados.
+              <div id="faq-answer-4"
+                class="hidden px-4 pb-4 sm:px-6 sm:pb-5 text-slate-300 text-xs sm:text-sm font-light leading-relaxed border-t border-white/5 pt-3">
+                SDR qualifica leads inbound e agenda reuniões. Hunter prospecta ativamente o ICP com social selling e
+                listas segmentadas. Closer conduz a reunião, quebra objeções com SPIN Selling e fecha o contrato. A
+                Nexxus opera os três perfis integrados.
               </div>
             </div>
 
             <!-- Botão Ver mais / Ver menos -->
             <div class="pt-2 text-center">
-              <button type="button" id="faq-toggle-more-btn" onclick="toggleMoreFaqs()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-900/90 border border-slate-700 hover:border-nexxus-blue-500 text-slate-200 hover:text-white text-xs font-mono font-semibold uppercase tracking-wider transition-all">
+              <button type="button" id="faq-toggle-more-btn" onclick="toggleMoreFaqs()"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-900/90 border border-slate-700 hover:border-nexxus-blue-500 text-slate-200 hover:text-white text-xs font-mono font-semibold uppercase tracking-wider transition-all">
                 <span id="faq-toggle-more-label">Ver mais 3 perguntas</span>
-                <iconify-icon id="faq-toggle-more-icon" icon="solar:alt-arrow-down-bold" class="text-nexxus-blue-400 text-sm transition-transform"></iconify-icon>
+                <iconify-icon id="faq-toggle-more-icon" icon="solar:alt-arrow-down-bold"
+                  class="text-nexxus-blue-400 text-sm transition-transform"></iconify-icon>
               </button>
             </div>
 
@@ -2421,12 +2450,13 @@
 
         <!-- DOBRA 10: CTA FINAL DE DIAGNÓSTICO (ABRE FORMULÁRIO EM MODAL LIMPO) -->
         <section id="contato" class="scroll-mt-28 reveal p-6 sm:p-10 md:p-14 rounded-3xl glass-card-deep-blue relative overflow-hidden text-white">
-        <div class="hero-star hero-star-1 opacity-60 hidden md:block"></div>
-        <div class="hero-star hero-star-2 opacity-60 hidden md:block"></div>
+          <div class="hero-star hero-star-1 opacity-60 hidden md:block"></div>
+          <div class="hero-star hero-star-2 opacity-60 hidden md:block"></div>
 
-        <div class="max-w-3xl mx-auto space-y-5 sm:space-y-6 relative z-10 text-center">
-          
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-nexxus-blue-500/20 border border-nexxus-blue-400/40 text-nexxus-blue-300 text-[11px] sm:text-xs font-bold font-mono uppercase tracking-wider shadow-sm backdrop-blur-md">
+          <div class="max-w-3xl mx-auto space-y-5 sm:space-y-6 relative z-10 text-center">
+
+          <div
+            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-nexxus-blue-500/20 border border-nexxus-blue-400/40 text-nexxus-blue-300 text-[11px] sm:text-xs font-bold font-mono uppercase tracking-wider shadow-sm backdrop-blur-md">
             <span class="w-2 h-2 rounded-full bg-nexxus-mint-400 shrink-0"></span>
             <span>Diagnóstico Gratuito • Sem Compromisso</span>
           </div>
@@ -2435,18 +2465,23 @@
             <h2 class="text-2xl sm:text-4xl md:text-5xl font-bold text-white uppercase font-heading">
               Pronto para Transformar o Seu <span class="text-nexxus-mint-400">Comercial B2B</span>?
             </h2>
-            <p class="text-slate-200 sm:text-slate-300 font-light text-sm md:text-base max-w-xl mx-auto leading-relaxed">
-              Identificamos os gargalos da sua operação e mostramos o plano para colocar sua squad no ar em <strong class="text-white font-semibold">20 dias</strong>.
+            <p
+              class="text-slate-200 sm:text-slate-300 font-light text-sm md:text-base max-w-xl mx-auto leading-relaxed">
+              Identificamos os gargalos da sua operação e mostramos o plano para colocar sua squad no ar em <strong
+                class="text-white font-semibold">20 dias</strong>.
             </p>
           </div>
 
           <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4">
-            <button type="button" onclick="openDiagnosticoModal()" class="btn-beam w-full sm:w-auto px-6 sm:px-8 py-4 rounded-full bg-nexxus-mint-500 text-slate-950 font-bold text-xs md:text-sm uppercase tracking-wider shadow-btn-mint hover:scale-[1.02] transition-all inline-flex items-center justify-center gap-2 whitespace-nowrap text-center">
+            <button type="button" onclick="openDiagnosticoModal()"
+              class="btn-beam w-full sm:w-auto px-6 sm:px-8 py-4 rounded-full bg-nexxus-mint-500 text-slate-950 font-bold text-xs md:text-sm uppercase tracking-wider shadow-btn-mint hover:scale-[1.02] transition-all inline-flex items-center justify-center gap-2 whitespace-nowrap text-center">
               <span>AGENDAR DIAGNÓSTICO GRÁTIS</span>
               <iconify-icon icon="solar:arrow-right-bold" class="text-base text-slate-950 shrink-0"></iconify-icon>
             </button>
 
-            <a href="https://wa.me/5511999999999?text=Ol%C3%A1%2C+gostaria+de+um+diagn%C3%B3stico+comercial+imediato" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-4 rounded-full bg-slate-950/60 border border-emerald-400/40 hover:bg-emerald-500/15 text-emerald-300 hover:text-white font-bold text-xs md:text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-all whitespace-nowrap text-center">
+            <a href="https://wa.me/5511999999999?text=Ol%C3%A1%2C+gostaria+de+um+diagn%C3%B3stico+comercial+imediato"
+              target="_blank" rel="noopener noreferrer"
+              class="w-full sm:w-auto px-6 py-4 rounded-full bg-slate-950/60 border border-emerald-400/40 hover:bg-emerald-500/15 text-emerald-300 hover:text-white font-bold text-xs md:text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-all whitespace-nowrap text-center">
               <iconify-icon icon="mdi:whatsapp" class="text-emerald-400 text-lg shrink-0"></iconify-icon>
               <span>FALAR NO WHATSAPP</span>
             </a>
@@ -2456,29 +2491,29 @@
             ⚡ Resposta garantida em até 12 horas
           </div>
 
-        </div>
+      </div>
       </section>
 
-    </div>
-    </main>
+  </div>
+  </main>
 
-    <!-- ============================================================
+  <!-- ============================================================
          RODAPÉ INSTITUCIONAL RESUMIDO & LIMPO (NEXXUS)
          ============================================================ -->
     <footer class="mt-10 md:mt-20 border-t border-white/10 bg-slate-950 py-8 md:py-14 text-slate-400 text-sm relative z-10 selection:bg-nexxus-blue-500/30 selection:text-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
 
-        <!-- Grid Superior: Enxuto no mobile, 4 colunas completas no desktop -->
-        <div class="grid grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-12 pb-7 md:pb-10 border-b border-white/10">
+        <!-- Grid Superior: Enxuto no mobile, 4 colunas equilibradas no desktop -->
+        <div class="grid grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-10 pb-7 md:pb-10 border-b border-white/10">
 
           <!-- Coluna 1: Marca & Redes Sociais -->
-          <div class="col-span-2 lg:col-span-4 space-y-3 text-left">
+          <div class="col-span-2 lg:col-span-4 space-y-3.5 text-left">
             <div class="flex items-center justify-between lg:block">
               <a href="index.html" class="inline-flex items-center gap-2.5 group">
                 <img src="nexxusagencia.com.br/assets/logo-nexxus-white-original-blue.png" alt="Nexxus Agência Comercial" class="h-7 sm:h-8 w-auto select-none transition-transform group-hover:scale-105">
               </a>
 
-              <!-- Canais Sociais (inline ao lado da logo no mobile) -->
+              <!-- Canais Sociais Mobile -->
               <div class="flex lg:hidden items-center gap-2">
                 <a href="https://www.instagram.com/nexxus.inc/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-white text-base" aria-label="Instagram">
                   <iconify-icon icon="line-md:instagram"></iconify-icon>
@@ -2493,32 +2528,22 @@
             </div>
 
             <p class="hidden lg:block text-xs text-slate-400 font-light leading-relaxed max-w-sm">
-              A Nexxus estrutura e opera o setor comercial da sua empresa com método proprietário, inteligência de dados
-              e equipe dedicada (SDR, Hunter e Closer). Operação no ar em 20 dias.
+              A Nexxus estrutura e opera o setor comercial da sua empresa com método proprietário, inteligência de dados e equipe dedicada (SDR, Hunter e Closer). Operação no ar em 20 dias.
             </p>
 
             <!-- Canais Sociais Desktop -->
-            <div class="hidden lg:flex items-center gap-3 pt-1">
-              <a href="https://www.instagram.com/nexxus.inc/" target="_blank" rel="noopener noreferrer"
-                class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-nexxus-mint-400 hover:bg-slate-800/80 flex items-center justify-center text-white text-lg transition-all hover:-translate-y-0.5 shadow-sm group"
-                title="Instagram @nexxus.inc" aria-label="Instagram">
-                <iconify-icon icon="line-md:instagram"
-                  class="group-hover:text-nexxus-mint-400 transition-colors"></iconify-icon>
+            <div class="hidden lg:flex items-center gap-2.5 pt-1">
+              <a href="https://www.instagram.com/nexxus.inc/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 hover:border-nexxus-mint-400 flex items-center justify-center text-white text-base transition-all" title="Instagram @nexxus.inc" aria-label="Instagram">
+                <iconify-icon icon="line-md:instagram"></iconify-icon>
               </a>
-              <a href="https://linkedin.com/company/nexxus-ag%C3%AAncia/" target="_blank" rel="noopener noreferrer"
-                class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-nexxus-blue-400 hover:bg-slate-800/80 flex items-center justify-center text-white text-lg transition-all hover:-translate-y-0.5 shadow-sm group"
-                title="LinkedIn Nexxus" aria-label="LinkedIn">
-                <iconify-icon icon="line-md:linkedin"
-                  class="group-hover:text-nexxus-blue-400 transition-colors"></iconify-icon>
+              <a href="https://linkedin.com/company/nexxus-ag%C3%AAncia/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 hover:border-nexxus-blue-400 flex items-center justify-center text-white text-base transition-all" title="LinkedIn Nexxus" aria-label="LinkedIn">
+                <iconify-icon icon="line-md:linkedin"></iconify-icon>
               </a>
-              <a href="https://wa.me/5511999999999?text=Ol%C3%A1%2C+gostaria+de+um+diagn%C3%B3stico+comercial+com+a+Nexxus" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-400 hover:bg-slate-800/80 flex items-center justify-center text-white text-lg transition-all hover:-translate-y-0.5 shadow-sm group" title="WhatsApp Comercial" aria-label="WhatsApp">
-                <iconify-icon icon="mdi:whatsapp" class="group-hover:text-emerald-400 transition-colors"></iconify-icon>
+              <a href="https://wa.me/5511999999999?text=Ol%C3%A1%2C+gostaria+de+um+diagn%C3%B3stico+comercial+com+a+Nexxus" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-400 flex items-center justify-center text-emerald-400 text-base transition-all" title="WhatsApp Comercial" aria-label="WhatsApp">
+                <iconify-icon icon="mdi:whatsapp"></iconify-icon>
               </a>
-              <a href="links.html"
-                class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-nexxus-blue-400 hover:bg-slate-800/80 flex items-center justify-center text-white text-lg transition-all hover:-translate-y-0.5 shadow-sm group"
-                title="Central de Links" aria-label="Central de Links">
-                <iconify-icon icon="solar:link-circle-bold"
-                  class="group-hover:text-nexxus-blue-400 transition-colors"></iconify-icon>
+              <a href="links.html" class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 hover:border-nexxus-blue-400 flex items-center justify-center text-white text-base transition-all" title="Central de Links" aria-label="Central de Links">
+                <iconify-icon icon="solar:link-circle-bold"></iconify-icon>
               </a>
             </div>
           </div>
@@ -2553,20 +2578,20 @@
             </ul>
           </div>
 
-          <!-- Coluna 4: Contato & Sede (ultra compacto no mobile) -->
+          <!-- Coluna 4: Contato & Sede -->
           <div class="col-span-2 lg:col-span-3 space-y-2.5 text-left pt-2 lg:pt-0 border-t border-white/5 lg:border-0">
             <h4 class="hidden lg:flex text-white font-normal text-xs uppercase font-heading tracking-wider items-center gap-2">
               <span class="w-1.5 h-1.5 rounded-full bg-nexxus-blue-400"></span>
               <span>Contato & Sede</span>
             </h4>
-            <div class="flex flex-col sm:flex-row lg:flex-col gap-2 sm:gap-5 lg:gap-2.5 text-xs font-light">
+            <div class="flex flex-col sm:flex-row lg:flex-col gap-2 sm:gap-5 lg:gap-3 text-xs font-light">
               <a href="mailto:admin@nexxusagencia.com.br" class="inline-flex items-center gap-2 text-slate-300 hover:text-white transition-colors">
                 <iconify-icon icon="solar:letter-bold" class="text-nexxus-blue-400 text-sm shrink-0"></iconify-icon>
                 <span>admin@nexxusagencia.com.br</span>
               </a>
-              <div class="inline-flex items-center gap-2 text-slate-400">
-                <iconify-icon icon="solar:map-point-bold" class="text-nexxus-mint-400 text-sm shrink-0"></iconify-icon>
-                <span>Capital Corporate Office • São Paulo / SP</span>
+              <div class="inline-flex items-start gap-2 text-slate-400">
+                <iconify-icon icon="solar:map-point-bold" class="text-nexxus-mint-400 text-sm shrink-0 mt-0.5"></iconify-icon>
+                <span>Ed. Capital Corporate Office<span class="hidden lg:inline"><br>Ao lado do Shopping Morumbi</span> • São Paulo / SP</span>
               </div>
             </div>
           </div>
@@ -2586,59 +2611,80 @@
       </div>
 
       <script>
-          (function () {
-            var y = new Date().getFullYear();
-            var els = document.querySelectorAll('.current-year');
-            for (var i = 0; i < els.length; i++) { els[i].textContent = y; }
-          })();
+        (function() {
+          var y = new Date().getFullYear();
+          var els = document.querySelectorAll('.current-year');
+          for (var i = 0; i < els.length; i++) { els[i].textContent = y; }
+        })();
       </script>
     </footer>
 
   </div><!-- /MAIN WRAPPER -->
 
   <!-- POPUP MODAL: FORMULÁRIO DE DIAGNÓSTICO COMERCIAL GRATUITO -->
-  <div id="diagnostico-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-xl z-50 hidden items-center justify-center p-3 sm:p-6 opacity-0 pointer-events-none transition-all duration-300">
-    <div id="diagnostico-modal-content" class="glass-card rounded-[28px] sm:rounded-[32px] max-w-xl w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-8 border border-nexxus-blue-500/30 shadow-[0_25px_60px_rgba(0,0,0,0.9)] relative text-white transform scale-95 transition-transform duration-300">
+  <div id="diagnostico-modal"
+    class="fixed inset-0 bg-slate-950/85 backdrop-blur-xl z-50 hidden items-center justify-center p-3 sm:p-6 opacity-0 pointer-events-none transition-all duration-300">
+    <div id="diagnostico-modal-content"
+      class="glass-card rounded-[28px] sm:rounded-[32px] max-w-xl w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-8 border border-nexxus-blue-500/30 shadow-[0_25px_60px_rgba(0,0,0,0.9)] relative text-white transform scale-95 transition-transform duration-300">
       <!-- Header do Modal -->
       <div class="flex items-center justify-between gap-3 pb-4 border-b border-white/10 mb-5">
         <div class="flex items-center gap-3 min-w-0">
-          <div class="w-10 h-10 shrink-0 rounded-xl bg-nexxus-mint-500/20 border border-nexxus-mint-500/40 flex items-center justify-center text-nexxus-mint-400 text-xl">
+          <div
+            class="w-10 h-10 shrink-0 rounded-xl bg-nexxus-mint-500/20 border border-nexxus-mint-500/40 flex items-center justify-center text-nexxus-mint-400 text-xl">
             <iconify-icon icon="solar:chat-round-dots-bold"></iconify-icon>
           </div>
           <div class="min-w-0 text-left">
-            <h3 class="text-lg sm:text-xl font-bold text-white uppercase font-heading tracking-wide">Diagnóstico Comercial Grátis</h3>
+            <h3 class="text-lg sm:text-xl font-bold text-white uppercase font-heading tracking-wide">Diagnóstico
+              Comercial Grátis</h3>
             <p class="text-[11px] sm:text-xs text-slate-300 font-light">Retorno garantido em até 12 horas</p>
           </div>
         </div>
-        <button type="button" onclick="closeDiagnosticoModal()" aria-label="Fechar formulário" class="w-9 h-9 shrink-0 rounded-full bg-slate-900 border border-slate-700 hover:border-nexxus-blue-400 text-slate-300 hover:text-white flex items-center justify-center text-lg transition-colors">
+        <button type="button" onclick="closeDiagnosticoModal()" aria-label="Fechar formulário"
+          class="w-9 h-9 shrink-0 rounded-full bg-slate-900 border border-slate-700 hover:border-nexxus-blue-400 text-slate-300 hover:text-white flex items-center justify-center text-lg transition-colors">
           <iconify-icon icon="solar:close-circle-bold"></iconify-icon>
         </button>
       </div>
 
       <!-- Formulário -->
-      <form onsubmit="event.preventDefault(); alert('Obrigado! Seu pedido de diagnóstico foi recebido. Nossa equipe entrará em contato em até 12 horas.'); closeDiagnosticoModal();" class="text-left space-y-4">
+      <form
+        onsubmit="event.preventDefault(); alert('Obrigado! Seu pedido de diagnóstico foi recebido. Nossa equipe entrará em contato em até 12 horas.'); closeDiagnosticoModal();"
+        class="text-left space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div class="space-y-1.5">
-            <label for="form-nome" class="block text-[11px] font-mono font-bold text-slate-300 uppercase tracking-wider">Nome Completo *</label>
-            <input type="text" id="form-nome" required placeholder="Seu nome" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-nexxus-mint-400 focus:outline-none text-white placeholder:text-slate-500 text-sm transition-all">
+            <label for="form-nome"
+              class="block text-[11px] font-mono font-bold text-slate-300 uppercase tracking-wider">Nome Completo
+              *</label>
+            <input type="text" id="form-nome" required placeholder="Seu nome"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-nexxus-mint-400 focus:outline-none text-white placeholder:text-slate-500 text-sm transition-all">
           </div>
           <div class="space-y-1.5">
-            <label for="form-empresa" class="block text-[11px] font-mono font-bold text-slate-300 uppercase tracking-wider">Empresa *</label>
-            <input type="text" id="form-empresa" required placeholder="Nome da empresa" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-nexxus-mint-400 focus:outline-none text-white placeholder:text-slate-500 text-sm transition-all">
+            <label for="form-empresa"
+              class="block text-[11px] font-mono font-bold text-slate-300 uppercase tracking-wider">Empresa *</label>
+            <input type="text" id="form-empresa" required placeholder="Nome da empresa"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-nexxus-mint-400 focus:outline-none text-white placeholder:text-slate-500 text-sm transition-all">
           </div>
           <div class="space-y-1.5">
-            <label for="form-email" class="block text-[11px] font-mono font-bold text-slate-300 uppercase tracking-wider">E-mail Corporativo *</label>
-            <input type="email" id="form-email" required placeholder="voce@empresa.com.br" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-nexxus-mint-400 focus:outline-none text-white placeholder:text-slate-500 text-sm transition-all">
+            <label for="form-email"
+              class="block text-[11px] font-mono font-bold text-slate-300 uppercase tracking-wider">E-mail Corporativo
+              *</label>
+            <input type="email" id="form-email" required placeholder="voce@empresa.com.br"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-nexxus-mint-400 focus:outline-none text-white placeholder:text-slate-500 text-sm transition-all">
           </div>
           <div class="space-y-1.5">
-            <label for="form-whatsapp" class="block text-[11px] font-mono font-bold text-slate-300 uppercase tracking-wider">WhatsApp com DDD *</label>
-            <input type="tel" id="form-whatsapp" required placeholder="(11) 99999-9999" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-nexxus-mint-400 focus:outline-none text-white placeholder:text-slate-500 text-sm transition-all">
+            <label for="form-whatsapp"
+              class="block text-[11px] font-mono font-bold text-slate-300 uppercase tracking-wider">WhatsApp com DDD
+              *</label>
+            <input type="tel" id="form-whatsapp" required placeholder="(11) 99999-9999"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-nexxus-mint-400 focus:outline-none text-white placeholder:text-slate-500 text-sm transition-all">
           </div>
         </div>
 
         <div class="space-y-1.5">
-          <label for="form-faturamento" class="block text-[11px] font-mono font-bold text-slate-300 uppercase tracking-wider">Faturamento Mensal *</label>
-          <select id="form-faturamento" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-nexxus-mint-400 focus:outline-none text-white text-sm transition-all cursor-pointer">
+          <label for="form-faturamento"
+            class="block text-[11px] font-mono font-bold text-slate-300 uppercase tracking-wider">Faturamento Mensal
+            *</label>
+          <select id="form-faturamento" required
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-nexxus-mint-400 focus:outline-none text-white text-sm transition-all cursor-pointer">
             <option value="" disabled selected>Faixa de faturamento mensal</option>
             <option value="ate-50k">Até R$ 50.000 / mês</option>
             <option value="50k-100k">R$ 50.000 a R$ 100.000 / mês</option>
@@ -2649,12 +2695,16 @@
         </div>
 
         <div class="space-y-1.5">
-          <label for="form-mensagem" class="block text-[11px] font-mono font-bold text-slate-300 uppercase tracking-wider">Desafio Comercial Atual</label>
-          <textarea id="form-mensagem" rows="2" placeholder="Conte brevemente o que busca melhorar..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-nexxus-mint-400 focus:outline-none text-white placeholder:text-slate-500 text-sm transition-all resize-none"></textarea>
+          <label for="form-mensagem"
+            class="block text-[11px] font-mono font-bold text-slate-300 uppercase tracking-wider">Desafio Comercial
+            Atual</label>
+          <textarea id="form-mensagem" rows="2" placeholder="Conte brevemente o que busca melhorar..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-nexxus-mint-400 focus:outline-none text-white placeholder:text-slate-500 text-sm transition-all resize-none"></textarea>
         </div>
 
         <div class="pt-1 flex flex-col sm:flex-row gap-3">
-          <button type="submit" class="btn-beam w-full px-6 py-3.5 rounded-full bg-nexxus-mint-500 text-slate-950 font-bold text-xs sm:text-sm uppercase tracking-wider shadow-btn-mint hover:scale-[1.02] transition-all inline-flex items-center justify-center gap-2 whitespace-nowrap">
+          <button type="submit"
+            class="btn-beam w-full px-6 py-3.5 rounded-full bg-nexxus-mint-500 text-slate-950 font-bold text-xs sm:text-sm uppercase tracking-wider shadow-btn-mint hover:scale-[1.02] transition-all inline-flex items-center justify-center gap-2 whitespace-nowrap">
             <span>SOLICITAR DIAGNÓSTICO</span>
             <iconify-icon icon="solar:arrow-right-bold" class="text-base text-slate-950 shrink-0"></iconify-icon>
           </button>
@@ -2663,269 +2713,269 @@
     </div>
   </div>
 
-    <!-- POPUP MODAL: SIMULADOR DE ROI INTERATIVO B2B -->
-    <div id="roi-modal"
-      class="fixed inset-0 bg-slate-950/85 backdrop-blur-xl z-50 hidden items-center justify-center p-3 sm:p-6 opacity-0 pointer-events-none transition-all duration-300">
-      <div
-        class="glass-card rounded-[28px] sm:rounded-[32px] max-w-2xl w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-8 border border-nexxus-blue-500/30 shadow-[0_25px_60px_rgba(0,0,0,0.9),_inset_0_1px_1px_rgba(255,255,255,0.1)] relative text-white transform scale-95 transition-transform duration-300"
-        id="roi-modal-content">
-        <div class="bc-corner bc-corner-tl"></div>
-        <div class="bc-corner bc-corner-br"></div>
+  <!-- POPUP MODAL: SIMULADOR DE ROI INTERATIVO B2B -->
+  <div id="roi-modal"
+    class="fixed inset-0 bg-slate-950/85 backdrop-blur-xl z-50 hidden items-center justify-center p-3 sm:p-6 opacity-0 pointer-events-none transition-all duration-300">
+    <div
+      class="glass-card rounded-[28px] sm:rounded-[32px] max-w-2xl w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-8 border border-nexxus-blue-500/30 shadow-[0_25px_60px_rgba(0,0,0,0.9),_inset_0_1px_1px_rgba(255,255,255,0.1)] relative text-white transform scale-95 transition-transform duration-300"
+      id="roi-modal-content">
+      <div class="bc-corner bc-corner-tl"></div>
+      <div class="bc-corner bc-corner-br"></div>
 
-        <!-- Header do Modal -->
-        <div class="flex items-center justify-between gap-3 pb-4 border-b border-white/10 mb-5">
-          <div class="flex items-center gap-3 min-w-0">
-            <div
-              class="w-10 h-10 shrink-0 rounded-xl bg-nexxus-blue-500/20 border border-nexxus-blue-500/40 flex items-center justify-center text-nexxus-mint-400 text-xl shadow-glow-blue">
-              <iconify-icon icon="solar:calculator-bold-duotone"></iconify-icon>
-            </div>
-            <div class="min-w-0">
-              <h3 class="text-lg sm:text-xl font-bold text-white uppercase font-heading tracking-wide">Simulador de ROI
-                B2B</h3>
-              <p class="text-[11px] sm:text-xs text-slate-300 font-light">Calcule o potencial de receita do seu
-                comercial</p>
-            </div>
-          </div>
-
-          <!-- Botão Fechar -->
-          <button type="button" onclick="closeRoiModal()" aria-label="Fechar simulador"
-            class="w-9 h-9 shrink-0 rounded-full bg-slate-900 border border-slate-700 hover:border-nexxus-blue-400 text-slate-300 hover:text-white flex items-center justify-center text-lg transition-colors">
-            <iconify-icon icon="solar:close-circle-bold"></iconify-icon>
-          </button>
-        </div>
-
-        <!-- Form Inputs com Sliders e Edição Numérica -->
-        <div class="space-y-5 text-left">
-
-          <!-- Input 1: Investimento Estimado Mensal -->
-          <div class="space-y-2">
-            <div class="flex justify-between items-center gap-2 text-xs font-mono">
-              <label for="roi-spend" class="text-slate-300 font-semibold uppercase">Investimento Mensal</label>
-              <div class="flex items-center gap-1 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 shrink-0">
-                <span class="text-nexxus-mint-400 font-bold text-xs">R$</span>
-                <input type="number" id="roi-spend-num" value="5000" min="3000" max="100000" step="500"
-                  class="w-20 sm:w-24 bg-transparent text-nexxus-mint-400 font-bold text-sm font-mono focus:outline-none text-right">
-              </div>
-            </div>
-            <input type="range" id="roi-spend" min="3000" max="100000" step="1000" value="5000"
-              class="w-full h-2 bg-slate-900 rounded-lg appearance-none cursor-pointer accent-[#25c9b5]">
-            <div class="flex justify-between text-[10px] text-slate-500 font-mono">
-              <span>R$ 3.000</span>
-              <span>R$ 50.000</span>
-              <span>R$ 100.000+</span>
-            </div>
-          </div>
-
-          <!-- Input 2: Ticket Médio da Solução B2B -->
-          <div class="space-y-2">
-            <div class="flex justify-between items-center gap-2 text-xs font-mono">
-              <label for="roi-ticket" class="text-slate-300 font-semibold uppercase">Ticket Médio / Venda</label>
-              <div class="flex items-center gap-1 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 shrink-0">
-                <span class="text-nexxus-blue-400 font-bold text-xs">R$</span>
-                <input type="number" id="roi-ticket-num" value="3000" min="1000" max="100000" step="500"
-                  class="w-20 sm:w-24 bg-transparent text-nexxus-blue-400 font-bold text-sm font-mono focus:outline-none text-right">
-              </div>
-            </div>
-            <input type="range" id="roi-ticket" min="1000" max="100000" step="500" value="3000"
-              class="w-full h-2 bg-slate-900 rounded-lg appearance-none cursor-pointer accent-[#0175ef]">
-            <div class="flex justify-between text-[10px] text-slate-500 font-mono">
-              <span>R$ 1.000</span>
-              <span>R$ 50.000</span>
-              <span>R$ 100.000+</span>
-            </div>
-          </div>
-
-          <!-- Display Grid de Resultados Projetados -->
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-1">
-            <div class="p-3 sm:p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800">
-              <div class="text-[10px] sm:text-[11px] text-slate-400 uppercase font-mono">Leads Qualificados</div>
-              <div class="text-xl sm:text-2xl font-bold text-white font-heading mt-0.5" id="roi-res-leads">62</div>
-              <div class="text-[10px] text-slate-500 mt-0.5">Média CPL ~R$ 80</div>
-            </div>
-            <div class="p-3 sm:p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800">
-              <div class="text-[10px] sm:text-[11px] text-slate-400 uppercase font-mono">Vendas Estimadas</div>
-              <div class="text-xl sm:text-2xl font-bold text-nexxus-mint-400 font-heading mt-0.5" id="roi-res-sales">5
-              </div>
-              <div class="text-[10px] text-slate-500 mt-0.5">Taxa Conv. 7.5%</div>
-            </div>
-            <div class="p-3 sm:p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800 col-span-2 sm:col-span-1">
-              <div class="text-[10px] sm:text-[11px] text-slate-400 uppercase font-mono">ROAS / Retorno</div>
-              <div class="text-xl sm:text-2xl font-bold text-nexxus-blue-400 font-heading mt-0.5" id="roi-res-roas">3.0x
-              </div>
-              <div class="text-[10px] text-slate-500 mt-0.5">Multiplier ROI</div>
-            </div>
-          </div>
-
-          <!-- Card de Faturamento Projetado -->
+      <!-- Header do Modal -->
+      <div class="flex items-center justify-between gap-3 pb-4 border-b border-white/10 mb-5">
+        <div class="flex items-center gap-3 min-w-0">
           <div
-            class="p-4 rounded-2xl bg-gradient-to-r from-nexxus-blue-600/20 to-nexxus-mint-500/20 border border-nexxus-blue-500/40 flex items-center justify-between gap-3">
-            <div>
-              <div class="text-[11px] sm:text-xs font-mono text-slate-300 uppercase">Receita Bruta Estimada / Mês</div>
-              <div class="text-2xl sm:text-3xl font-bold text-white font-heading mt-0.5" id="roi-res-revenue">R$
-                15.000,00</div>
-            </div>
-            <div
-              class="w-10 h-10 rounded-full bg-nexxus-mint-500 text-slate-950 flex items-center justify-center text-xl shadow-glow-mint font-bold shrink-0">
-              <iconify-icon icon="solar:graph-up-bold"></iconify-icon>
-            </div>
+            class="w-10 h-10 shrink-0 rounded-xl bg-nexxus-blue-500/20 border border-nexxus-blue-500/40 flex items-center justify-center text-nexxus-mint-400 text-xl shadow-glow-blue">
+            <iconify-icon icon="solar:calculator-bold-duotone"></iconify-icon>
           </div>
-
-          <!-- Action CTA inside Modal -->
-          <div class="pt-1">
-            <a id="roi-whatsapp-btn"
-              href="https://wa.me/5511999999999?text=Ol%C3%A1%2C+fiz+uma+simula%C3%A7%C3%A3o+de+ROI+no+site+com+investimento+de+R%24+5000+e+gostaria+de+um+diagn%C3%B3stico"
-              target="_blank" rel="noopener noreferrer"
-              class="w-full px-5 py-3.5 sm:py-4 rounded-full bg-nexxus-mint-500 hover:bg-nexxus-mint-400 text-slate-950 font-bold text-xs sm:text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-btn-mint whitespace-nowrap text-center">
-              <iconify-icon icon="mdi:whatsapp" class="text-lg shrink-0"></iconify-icon>
-              <span>QUERO ESSES RESULTADOS</span>
-            </a>
+          <div class="min-w-0">
+            <h3 class="text-lg sm:text-xl font-bold text-white uppercase font-heading tracking-wide">Simulador de ROI
+              B2B</h3>
+            <p class="text-[11px] sm:text-xs text-slate-300 font-light">Calcule o potencial de receita do seu
+              comercial</p>
           </div>
-
         </div>
+
+        <!-- Botão Fechar -->
+        <button type="button" onclick="closeRoiModal()" aria-label="Fechar simulador"
+          class="w-9 h-9 shrink-0 rounded-full bg-slate-900 border border-slate-700 hover:border-nexxus-blue-400 text-slate-300 hover:text-white flex items-center justify-center text-lg transition-colors">
+          <iconify-icon icon="solar:close-circle-bold"></iconify-icon>
+        </button>
+      </div>
+
+      <!-- Form Inputs com Sliders e Edição Numérica -->
+      <div class="space-y-5 text-left">
+
+        <!-- Input 1: Investimento Estimado Mensal -->
+        <div class="space-y-2">
+          <div class="flex justify-between items-center gap-2 text-xs font-mono">
+            <label for="roi-spend" class="text-slate-300 font-semibold uppercase">Investimento Mensal</label>
+            <div class="flex items-center gap-1 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 shrink-0">
+              <span class="text-nexxus-mint-400 font-bold text-xs">R$</span>
+              <input type="number" id="roi-spend-num" value="5000" min="3000" max="100000" step="500"
+                class="w-20 sm:w-24 bg-transparent text-nexxus-mint-400 font-bold text-sm font-mono focus:outline-none text-right">
+            </div>
+          </div>
+          <input type="range" id="roi-spend" min="3000" max="100000" step="1000" value="5000"
+            class="w-full h-2 bg-slate-900 rounded-lg appearance-none cursor-pointer accent-[#25c9b5]">
+          <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+            <span>R$ 3.000</span>
+            <span>R$ 50.000</span>
+            <span>R$ 100.000+</span>
+          </div>
+        </div>
+
+        <!-- Input 2: Ticket Médio da Solução B2B -->
+        <div class="space-y-2">
+          <div class="flex justify-between items-center gap-2 text-xs font-mono">
+            <label for="roi-ticket" class="text-slate-300 font-semibold uppercase">Ticket Médio / Venda</label>
+            <div class="flex items-center gap-1 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 shrink-0">
+              <span class="text-nexxus-blue-400 font-bold text-xs">R$</span>
+              <input type="number" id="roi-ticket-num" value="3000" min="1000" max="100000" step="500"
+                class="w-20 sm:w-24 bg-transparent text-nexxus-blue-400 font-bold text-sm font-mono focus:outline-none text-right">
+            </div>
+          </div>
+          <input type="range" id="roi-ticket" min="1000" max="100000" step="500" value="3000"
+            class="w-full h-2 bg-slate-900 rounded-lg appearance-none cursor-pointer accent-[#0175ef]">
+          <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+            <span>R$ 1.000</span>
+            <span>R$ 50.000</span>
+            <span>R$ 100.000+</span>
+          </div>
+        </div>
+
+        <!-- Display Grid de Resultados Projetados -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-1">
+          <div class="p-3 sm:p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800">
+            <div class="text-[10px] sm:text-[11px] text-slate-400 uppercase font-mono">Leads Qualificados</div>
+            <div class="text-xl sm:text-2xl font-bold text-white font-heading mt-0.5" id="roi-res-leads">62</div>
+            <div class="text-[10px] text-slate-500 mt-0.5">Média CPL ~R$ 80</div>
+          </div>
+          <div class="p-3 sm:p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800">
+            <div class="text-[10px] sm:text-[11px] text-slate-400 uppercase font-mono">Vendas Estimadas</div>
+            <div class="text-xl sm:text-2xl font-bold text-nexxus-mint-400 font-heading mt-0.5" id="roi-res-sales">5
+            </div>
+            <div class="text-[10px] text-slate-500 mt-0.5">Taxa Conv. 7,5%</div>
+          </div>
+          <div class="p-3 sm:p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800 col-span-2 sm:col-span-1">
+            <div class="text-[10px] sm:text-[11px] text-slate-400 uppercase font-mono">ROAS / Retorno</div>
+            <div class="text-xl sm:text-2xl font-bold text-nexxus-blue-400 font-heading mt-0.5" id="roi-res-roas">3.0x
+            </div>
+            <div class="text-[10px] text-slate-500 mt-0.5">Multiplier ROI</div>
+          </div>
+        </div>
+
+        <!-- Card de Faturamento Projetado -->
+        <div
+          class="p-4 rounded-2xl bg-gradient-to-r from-nexxus-blue-600/20 to-nexxus-mint-500/20 border border-nexxus-blue-500/40 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] sm:text-xs font-mono text-slate-300 uppercase">Receita Bruta Estimada / Mês</div>
+            <div class="text-2xl sm:text-3xl font-bold text-white font-heading mt-0.5" id="roi-res-revenue">R$
+              15.000,00</div>
+          </div>
+          <div
+            class="w-10 h-10 rounded-full bg-nexxus-mint-500 text-slate-950 flex items-center justify-center text-xl shadow-glow-mint font-bold shrink-0">
+            <iconify-icon icon="solar:graph-up-bold"></iconify-icon>
+          </div>
+        </div>
+
+        <!-- Action CTA inside Modal -->
+        <div class="pt-1">
+          <a id="roi-whatsapp-btn"
+            href="https://wa.me/5511999999999?text=Ol%C3%A1%2C+fiz+uma+simula%C3%A7%C3%A3o+de+ROI+no+site+com+investimento+de+R%24+5000+e+gostaria+de+um+diagn%C3%B3stico"
+            target="_blank" rel="noopener noreferrer"
+            class="w-full px-5 py-3.5 sm:py-4 rounded-full bg-nexxus-mint-500 hover:bg-nexxus-mint-400 text-slate-950 font-bold text-xs sm:text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-btn-mint whitespace-nowrap text-center">
+            <iconify-icon icon="mdi:whatsapp" class="text-lg shrink-0"></iconify-icon>
+            <span>QUERO ESSES RESULTADOS</span>
+          </a>
+        </div>
+
       </div>
     </div>
+  </div>
 
-    <!-- MAIN JAVASCRIPT ENGINES -->
-    <script>
-      // 1. Scroll Reveal Observer Engine
-      const observerOptions = { threshold: 0.05, rootMargin: '0px 0px -20px 0px' };
-      const revealObserver = new IntersectionObserver((entries) => {
+  <!-- MAIN JAVASCRIPT ENGINES -->
+  <script>
+    // 1. Scroll Reveal Observer Engine
+    const observerOptions = { threshold: 0.05, rootMargin: '0px 0px -20px 0px' };
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, observerOptions);
+
+    function initReveals() {
+      document.querySelectorAll('.reveal, .reveal-3d-rotate, .reveal-card-stagger').forEach(el => revealObserver.observe(el));
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initReveals);
+    } else {
+      initReveals();
+    }
+    setTimeout(initReveals, 100);
+
+    // 2. Mouse Spotlight Tracker Effect for Cards
+    document.querySelectorAll('.spotlight-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+      });
+    });
+
+    // 3. Animated Number Counter Ticker Engine
+    function initNumberCounters() {
+      const counters = document.querySelectorAll('.counter-val:not(.counted)');
+      if (!counters.length) return;
+
+      const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('active');
+            const el = entry.target;
+            el.classList.add('counted');
+
+            const target = parseFloat(el.getAttribute('data-target') || '0');
+            const prefix = el.getAttribute('data-prefix') || '';
+            const suffix = el.getAttribute('data-suffix') || '';
+            const decimals = parseInt(el.getAttribute('data-decimals') || '0');
+            const duration = 1800;
+            const startTime = performance.now();
+
+            function updateCounter(currentTime) {
+              const elapsedTime = currentTime - startTime;
+              const progress = Math.min(elapsedTime / duration, 1);
+              const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+              const currentValue = (target * easeProgress).toFixed(decimals);
+
+              el.innerText = `${prefix}${currentValue}${suffix}`;
+
+              if (progress < 1) {
+                requestAnimationFrame(updateCounter);
+              } else {
+                el.innerText = `${prefix}${target.toFixed(decimals)}${suffix}`;
+              }
+            }
+
+            requestAnimationFrame(updateCounter);
+            observer.unobserve(el);
           }
         });
-      }, observerOptions);
+      }, { threshold: 0.1 });
 
-      function initReveals() {
-        document.querySelectorAll('.reveal, .reveal-3d-rotate, .reveal-card-stagger').forEach(el => revealObserver.observe(el));
-      }
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initReveals);
-      } else {
-        initReveals();
-      }
-      setTimeout(initReveals, 100);
+      counters.forEach(c => observer.observe(c));
+    }
+    initNumberCounters();
+    setTimeout(initNumberCounters, 300);
 
-      // 2. Mouse Spotlight Tracker Effect for Cards
-      document.querySelectorAll('.spotlight-card').forEach(card => {
-        card.addEventListener('mousemove', e => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          card.style.setProperty('--mouse-x', `${x}px`);
-          card.style.setProperty('--mouse-y', `${y}px`);
-        });
+    // 4. Custom Interactive Cursor Engine
+    (function initCustomCursor() {
+      const dot = document.getElementById('cursor-dot');
+      const ring = document.getElementById('cursor-ring');
+      const arrow = document.getElementById('cursor-arrow');
+      if (!dot || !ring) return;
+
+      let mouseX = window.innerWidth / 2;
+      let mouseY = window.innerHeight / 2;
+      let ringX = mouseX;
+      let ringY = mouseY;
+
+      window.addEventListener('pointermove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        dot.style.left = `${mouseX}px`;
+        dot.style.top = `${mouseY}px`;
+        if (arrow) {
+          arrow.style.left = `${mouseX}px`;
+          arrow.style.top = `${mouseY}px`;
+        }
       });
 
-      // 3. Animated Number Counter Ticker Engine
-      function initNumberCounters() {
-        const counters = document.querySelectorAll('.counter-val:not(.counted)');
-        if (!counters.length) return;
-
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              const el = entry.target;
-              el.classList.add('counted');
-
-              const target = parseFloat(el.getAttribute('data-target') || '0');
-              const prefix = el.getAttribute('data-prefix') || '';
-              const suffix = el.getAttribute('data-suffix') || '';
-              const decimals = parseInt(el.getAttribute('data-decimals') || '0');
-              const duration = 1800;
-              const startTime = performance.now();
-
-              function updateCounter(currentTime) {
-                const elapsedTime = currentTime - startTime;
-                const progress = Math.min(elapsedTime / duration, 1);
-                const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-                const currentValue = (target * easeProgress).toFixed(decimals);
-
-                el.innerText = `${prefix}${currentValue}${suffix}`;
-
-                if (progress < 1) {
-                  requestAnimationFrame(updateCounter);
-                } else {
-                  el.innerText = `${prefix}${target.toFixed(decimals)}${suffix}`;
-                }
-              }
-
-              requestAnimationFrame(updateCounter);
-              observer.unobserve(el);
-            }
-          });
-        }, { threshold: 0.1 });
-
-        counters.forEach(c => observer.observe(c));
+      function renderRing() {
+        ringX += (mouseX - ringX) * 0.18;
+        ringY += (mouseY - ringY) * 0.18;
+        ring.style.left = `${ringX}px`;
+        ring.style.top = `${ringY}px`;
+        requestAnimationFrame(renderRing);
       }
-      initNumberCounters();
-      setTimeout(initNumberCounters, 300);
+      renderRing();
 
-      // 4. Custom Interactive Cursor Engine
-      (function initCustomCursor() {
-        const dot = document.getElementById('cursor-dot');
-        const ring = document.getElementById('cursor-ring');
-        const arrow = document.getElementById('cursor-arrow');
-        if (!dot || !ring) return;
-
-        let mouseX = window.innerWidth / 2;
-        let mouseY = window.innerHeight / 2;
-        let ringX = mouseX;
-        let ringY = mouseY;
-
-        window.addEventListener('pointermove', (e) => {
-          mouseX = e.clientX;
-          mouseY = e.clientY;
-          dot.style.left = `${mouseX}px`;
-          dot.style.top = `${mouseY}px`;
-          if (arrow) {
-            arrow.style.left = `${mouseX}px`;
-            arrow.style.top = `${mouseY}px`;
-          }
+      const interactiveElements = document.querySelectorAll('header nav a, header nav button, .btn-conic-spin, .btn-mint-pulse, a, button, [role="button"]');
+      interactiveElements.forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          if (arrow) arrow.classList.add('active');
+          dot.classList.add('menu-hover');
+          ring.classList.add('menu-hover');
         });
-
-        function renderRing() {
-          ringX += (mouseX - ringX) * 0.18;
-          ringY += (mouseY - ringY) * 0.18;
-          ring.style.left = `${ringX}px`;
-          ring.style.top = `${ringY}px`;
-          requestAnimationFrame(renderRing);
-        }
-        renderRing();
-
-        const interactiveElements = document.querySelectorAll('header nav a, header nav button, .btn-conic-spin, .btn-mint-pulse, a, button, [role="button"]');
-        interactiveElements.forEach(el => {
-          el.addEventListener('mouseenter', () => {
-            if (arrow) arrow.classList.add('active');
-            dot.classList.add('menu-hover');
-            ring.classList.add('menu-hover');
-          });
-          el.addEventListener('mouseleave', () => {
-            if (arrow) arrow.classList.remove('active');
-            dot.classList.remove('menu-hover');
-            ring.classList.remove('menu-hover');
-          });
+        el.addEventListener('mouseleave', () => {
+          if (arrow) arrow.classList.remove('active');
+          dot.classList.remove('menu-hover');
+          ring.classList.remove('menu-hover');
         });
-      })();
+      });
+    })();
 
-      // 5. High-Resolution WebGL Starfield Shader Engine (Exact AI Sales Engine DS Shader)
-      (function initWebGLStarfield() {
-        const canvas = document.getElementById('webgl-stars');
-        if (!canvas) return;
-        const gl = canvas.getContext('webgl', { alpha: true, antialias: true, preserveDrawingBuffer: false });
-        if (!gl) return;
+    // 5. High-Resolution WebGL Starfield Shader Engine (Exact AI Sales Engine DS Shader)
+    (function initWebGLStarfield() {
+      const canvas = document.getElementById('webgl-stars');
+      if (!canvas) return;
+      const gl = canvas.getContext('webgl', { alpha: true, antialias: true, preserveDrawingBuffer: false });
+      if (!gl) return;
 
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        function resize() {
-          canvas.width = window.innerWidth * dpr;
-          canvas.height = window.innerHeight * dpr;
-          gl.viewport(0, 0, canvas.width, canvas.height);
-        }
-        window.addEventListener('resize', resize);
-        resize();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      function resize() {
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      }
+      window.addEventListener('resize', resize);
+      resize();
 
-        const vsSource = `
+      const vsSource = `
         attribute vec3 position;
         attribute float aSize;
         attribute vec3 aColor;
@@ -2944,7 +2994,7 @@
         }
       `;
 
-        const fsSource = `
+      const fsSource = `
         precision mediump float;
         varying float vAlpha;
         varying vec3 vColor;
@@ -2957,581 +3007,581 @@
         }
       `;
 
-        function createShader(gl, type, source) {
-          const shader = gl.createShader(type);
-          gl.shaderSource(shader, source);
-          gl.compileShader(shader);
-          return shader;
-        }
-
-        const vs = createShader(gl, gl.VERTEX_SHADER, vsSource);
-        const fs = createShader(gl, gl.FRAGMENT_SHADER, fsSource);
-        const prog = gl.createProgram();
-        gl.attachShader(prog, vs);
-        gl.attachShader(prog, fs);
-        gl.linkProgram(prog);
-        gl.useProgram(prog);
-
-        const numStars = 3500;
-        const positions = new Float32Array(numStars * 3);
-        const sizes = new Float32Array(numStars);
-        const colors = new Float32Array(numStars * 3);
-
-        const colorPalette = [
-          [0.0039, 0.4588, 0.937], // Nexxus Electric Blue #0175ef
-          [0.145, 0.788, 0.710],   // Nexxus Mint #25c9b5
-          [0.376, 0.647, 0.980],   // Light Blue #60a5fa
-          [1.0, 1.0, 1.0]          // White
-        ];
-
-        for (let i = 0; i < numStars; i++) {
-          positions[i * 3] = (Math.random() - 0.5) * 4.2;
-          positions[i * 3 + 1] = (Math.random() - 0.5) * 4.2;
-          positions[i * 3 + 2] = Math.random();
-
-          sizes[i] = Math.random() * 3.2 + 1.2;
-
-          const c = colorPalette[Math.floor(Math.random() * colorPalette.length)];
-          colors[i * 3] = c[0];
-          colors[i * 3 + 1] = c[1];
-          colors[i * 3 + 2] = c[2];
-        }
-
-        const posBuffer = gl.createBuffer();
-        gl.bindBuffer(gl.ARRAY_BUFFER, posBuffer);
-        gl.bufferData(gl.ARRAY_BUFFER, positions, gl.STATIC_DRAW);
-        const posLoc = gl.getAttribLocation(prog, 'position');
-        gl.enableVertexAttribArray(posLoc);
-        gl.vertexAttribPointer(posLoc, 3, gl.FLOAT, false, 0, 0);
-
-        const sizeBuffer = gl.createBuffer();
-        gl.bindBuffer(gl.ARRAY_BUFFER, sizeBuffer);
-        gl.bufferData(gl.ARRAY_BUFFER, sizes, gl.STATIC_DRAW);
-        const sizeLoc = gl.getAttribLocation(prog, 'aSize');
-        gl.enableVertexAttribArray(sizeLoc);
-        gl.vertexAttribPointer(sizeLoc, 1, gl.FLOAT, false, 0, 0);
-
-        const colorBuffer = gl.createBuffer();
-        gl.bindBuffer(gl.ARRAY_BUFFER, colorBuffer);
-        gl.bufferData(gl.ARRAY_BUFFER, colors, gl.STATIC_DRAW);
-        const colorLoc = gl.getAttribLocation(prog, 'aColor');
-        gl.enableVertexAttribArray(colorLoc);
-        gl.vertexAttribPointer(colorLoc, 3, gl.FLOAT, false, 0, 0);
-
-        const timeLoc = gl.getUniformLocation(prog, 'time');
-        const resLoc = gl.getUniformLocation(prog, 'resolution');
-
-        gl.enable(gl.BLEND);
-        gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
-
-        const startTime = performance.now();
-        function render() {
-          const time = (performance.now() - startTime) * 0.001;
-          gl.clearColor(0.0, 0.0, 0.0, 0.0);
-          gl.clear(gl.COLOR_BUFFER_BIT);
-
-          gl.uniform1f(timeLoc, time);
-          if (resLoc) gl.uniform2f(resLoc, canvas.width, canvas.height);
-
-          gl.drawArrays(gl.POINTS, 0, numStars);
-          requestAnimationFrame(render);
-        }
-        render();
-      })();
-
-      // Scroll Parallax Engine & Banner Entrance Reveal (aris-photograph DS Dobra 2)
-      const parallaxLayers = document.querySelectorAll('.parallax-layer');
-      let tickingParallax = false;
-
-      function updateParallax() {
-        parallaxLayers.forEach(layer => {
-          const speed = parseFloat(layer.getAttribute('data-parallax-speed')) || 0.15;
-          const parent = layer.parentElement;
-          if (!parent) return;
-          const rect = parent.getBoundingClientRect();
-          const viewportCenter = window.innerHeight / 2;
-          const elementCenter = rect.top + (rect.height / 2);
-
-          if (rect.top < window.innerHeight && rect.bottom > 0) {
-            const distanceFromCenter = elementCenter - viewportCenter;
-            const yPos = distanceFromCenter * speed;
-            layer.style.transform = `translate3d(0, ${yPos}px, 0)`;
-          }
-        });
-        tickingParallax = false;
+      function createShader(gl, type, source) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        return shader;
       }
 
-      window.addEventListener('scroll', () => {
-        if (!tickingParallax) {
-          window.requestAnimationFrame(updateParallax);
-          tickingParallax = true;
+      const vs = createShader(gl, gl.VERTEX_SHADER, vsSource);
+      const fs = createShader(gl, gl.FRAGMENT_SHADER, fsSource);
+      const prog = gl.createProgram();
+      gl.attachShader(prog, vs);
+      gl.attachShader(prog, fs);
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+
+      const numStars = 3500;
+      const positions = new Float32Array(numStars * 3);
+      const sizes = new Float32Array(numStars);
+      const colors = new Float32Array(numStars * 3);
+
+      const colorPalette = [
+        [0.0039, 0.4588, 0.937], // Nexxus Electric Blue #0175ef
+        [0.145, 0.788, 0.710],   // Nexxus Mint #25c9b5
+        [0.376, 0.647, 0.980],   // Light Blue #60a5fa
+        [1.0, 1.0, 1.0]          // White
+      ];
+
+      for (let i = 0; i < numStars; i++) {
+        positions[i * 3] = (Math.random() - 0.5) * 4.2;
+        positions[i * 3 + 1] = (Math.random() - 0.5) * 4.2;
+        positions[i * 3 + 2] = Math.random();
+
+        sizes[i] = Math.random() * 3.2 + 1.2;
+
+        const c = colorPalette[Math.floor(Math.random() * colorPalette.length)];
+        colors[i * 3] = c[0];
+        colors[i * 3 + 1] = c[1];
+        colors[i * 3 + 2] = c[2];
+      }
+
+      const posBuffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, posBuffer);
+      gl.bufferData(gl.ARRAY_BUFFER, positions, gl.STATIC_DRAW);
+      const posLoc = gl.getAttribLocation(prog, 'position');
+      gl.enableVertexAttribArray(posLoc);
+      gl.vertexAttribPointer(posLoc, 3, gl.FLOAT, false, 0, 0);
+
+      const sizeBuffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, sizeBuffer);
+      gl.bufferData(gl.ARRAY_BUFFER, sizes, gl.STATIC_DRAW);
+      const sizeLoc = gl.getAttribLocation(prog, 'aSize');
+      gl.enableVertexAttribArray(sizeLoc);
+      gl.vertexAttribPointer(sizeLoc, 1, gl.FLOAT, false, 0, 0);
+
+      const colorBuffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, colorBuffer);
+      gl.bufferData(gl.ARRAY_BUFFER, colors, gl.STATIC_DRAW);
+      const colorLoc = gl.getAttribLocation(prog, 'aColor');
+      gl.enableVertexAttribArray(colorLoc);
+      gl.vertexAttribPointer(colorLoc, 3, gl.FLOAT, false, 0, 0);
+
+      const timeLoc = gl.getUniformLocation(prog, 'time');
+      const resLoc = gl.getUniformLocation(prog, 'resolution');
+
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+
+      const startTime = performance.now();
+      function render() {
+        const time = (performance.now() - startTime) * 0.001;
+        gl.clearColor(0.0, 0.0, 0.0, 0.0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+
+        gl.uniform1f(timeLoc, time);
+        if (resLoc) gl.uniform2f(resLoc, canvas.width, canvas.height);
+
+        gl.drawArrays(gl.POINTS, 0, numStars);
+        requestAnimationFrame(render);
+      }
+      render();
+    })();
+
+    // Scroll Parallax Engine & Banner Entrance Reveal (aris-photograph DS Dobra 2)
+    const parallaxLayers = document.querySelectorAll('.parallax-layer');
+    let tickingParallax = false;
+
+    function updateParallax() {
+      parallaxLayers.forEach(layer => {
+        const speed = parseFloat(layer.getAttribute('data-parallax-speed')) || 0.15;
+        const parent = layer.parentElement;
+        if (!parent) return;
+        const rect = parent.getBoundingClientRect();
+        const viewportCenter = window.innerHeight / 2;
+        const elementCenter = rect.top + (rect.height / 2);
+
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          const distanceFromCenter = elementCenter - viewportCenter;
+          const yPos = distanceFromCenter * speed;
+          layer.style.transform = `translate3d(0, ${yPos}px, 0)`;
         }
-      }, { passive: true });
-      updateParallax();
+      });
+      tickingParallax = false;
+    }
 
-      // Stories Video Interactive Play Engine
-      window.toggleStoriesVideo = function () {
-        const video = document.getElementById('stories-video');
-        const overlay = document.getElementById('stories-cover-overlay');
-        const progress = document.getElementById('stories-progress');
+    window.addEventListener('scroll', () => {
+      if (!tickingParallax) {
+        window.requestAnimationFrame(updateParallax);
+        tickingParallax = true;
+      }
+    }, { passive: true });
+    updateParallax();
 
-        if (!video) return;
+    // Stories Video Interactive Play Engine
+    window.toggleStoriesVideo = function () {
+      const video = document.getElementById('stories-video');
+      const overlay = document.getElementById('stories-cover-overlay');
+      const progress = document.getElementById('stories-progress');
 
-        if (video.paused) {
-          video.play();
-          if (overlay) overlay.classList.add('opacity-0', 'pointer-events-none');
-        } else {
-          video.pause();
-          if (overlay) overlay.classList.remove('opacity-0', 'pointer-events-none');
+      if (!video) return;
+
+      if (video.paused) {
+        video.play();
+        if (overlay) overlay.classList.add('opacity-0', 'pointer-events-none');
+      } else {
+        video.pause();
+        if (overlay) overlay.classList.remove('opacity-0', 'pointer-events-none');
+      }
+
+      video.ontimeupdate = function () {
+        if (progress && video.duration) {
+          const pct = (video.currentTime / video.duration) * 100;
+          progress.style.width = `${pct}%`;
         }
+      };
 
-        video.ontimeupdate = function () {
-          if (progress && video.duration) {
-            const pct = (video.currentTime / video.duration) * 100;
-            progress.style.width = `${pct}%`;
-          }
+      video.onended = function () {
+        if (overlay) overlay.classList.remove('opacity-0', 'pointer-events-none');
+        if (progress) progress.style.width = '0%';
+      };
+    };
+
+    // Intersection Observer para animação de entrada do Banner Hero (aris-photograph DS)
+    const bannerObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.hero-banner-reveal').forEach(el => bannerObserver.observe(el));
+
+    // 6. Interactive ROI Simulator Engine
+    // FAQ Accordion Engine
+    window.toggleFaq = function (id) {
+      const ans = document.getElementById(`faq-answer-${id}`);
+      const icon = document.getElementById(`faq-icon-${id}`);
+      if (!ans) return;
+
+      const isHidden = ans.classList.contains('hidden');
+
+      // Close all other FAQ answers for accordion behavior
+      document.querySelectorAll('[id^="faq-answer-"]').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('[id^="faq-icon-"]').forEach(el => {
+        if (el) el.innerText = '+';
+      });
+
+      if (isHidden) {
+        ans.classList.remove('hidden');
+        if (icon) icon.innerText = '−';
+      }
+    };
+
+    window.openRoiModal = function () {
+      const modal = document.getElementById('roi-modal');
+      const content = document.getElementById('roi-modal-content');
+      if (!modal) return;
+      modal.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+      modal.classList.add('flex', 'opacity-100');
+      if (content) {
+        content.classList.remove('scale-95');
+        content.classList.add('scale-100');
+      }
+      if (window.calculateRoi) window.calculateRoi();
+    };
+
+    window.closeRoiModal = function () {
+      const modal = document.getElementById('roi-modal');
+      const content = document.getElementById('roi-modal-content');
+      if (!modal) return;
+      modal.classList.remove('opacity-100');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        modal.classList.remove('flex');
+        modal.classList.add('hidden');
+      }, 250);
+      if (content) {
+        content.classList.remove('scale-100');
+        content.classList.add('scale-95');
+      }
+    };
+
+    window.calculateRoi = function (source = 'range') {
+      const spendRange = document.getElementById('roi-spend');
+      const spendNum = document.getElementById('roi-spend-num');
+      const ticketRange = document.getElementById('roi-ticket');
+      const ticketNum = document.getElementById('roi-ticket-num');
+
+      if (!spendRange || !ticketRange) return;
+
+      let spend, ticket;
+      if (source === 'num') {
+        spend = parseFloat(spendNum.value || 5000);
+        ticket = parseFloat(ticketNum.value || 3000);
+        spendRange.value = Math.min(spend, 100000);
+        ticketRange.value = Math.min(ticket, 100000);
+      } else {
+        spend = parseFloat(spendRange.value || 5000);
+        ticket = parseFloat(ticketRange.value || 3000);
+        if (spendNum) spendNum.value = spend;
+        if (ticketNum) ticketNum.value = ticket;
+      }
+
+      const avgCpl = 80.0;
+      const conversionRate = 0.075;
+
+      const leads = Math.round(spend / avgCpl);
+      const sales = Math.max(1, Math.round(leads * conversionRate));
+      const revenue = sales * ticket;
+      const roas = (revenue / spend).toFixed(1);
+
+      const leadsEl = document.getElementById('roi-res-leads');
+      const salesEl = document.getElementById('roi-res-sales');
+      const roasEl = document.getElementById('roi-res-roas');
+      const revEl = document.getElementById('roi-res-revenue');
+
+      if (leadsEl) leadsEl.innerText = `${leads}`;
+      if (salesEl) salesEl.innerText = `${sales}`;
+      if (roasEl) roasEl.innerText = `${String(roas).replace('.', ',')}x`;
+      if (revEl) revEl.innerText = `R$ ${revenue.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
+
+      const waBtn = document.getElementById('roi-whatsapp-btn');
+      if (waBtn) {
+        const msg = encodeURIComponent(`Olá! Fiz uma simulação de ROI no site da Nexxus (Investimento: R$ ${spend.toLocaleString('pt-BR')}, Ticket Médio: R$ ${ticket.toLocaleString('pt-BR')}) com previsão de R$ ${revenue.toLocaleString('pt-BR')} em faturamento. Gostaria de um diagnóstico comercial gratuito.`);
+        waBtn.href = `https://wa.me/5511999999999?text=${msg}`;
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const spendRange = document.getElementById('roi-spend');
+      const spendNum = document.getElementById('roi-spend-num');
+      const ticketRange = document.getElementById('roi-ticket');
+      const ticketNum = document.getElementById('roi-ticket-num');
+
+      if (spendRange) spendRange.addEventListener('input', () => window.calculateRoi('range'));
+      if (spendNum) spendNum.addEventListener('input', () => window.calculateRoi('num'));
+      if (ticketRange) ticketRange.addEventListener('input', () => window.calculateRoi('range'));
+      if (ticketNum) ticketNum.addEventListener('input', () => window.calculateRoi('num'));
+
+      const modal = document.getElementById('roi-modal');
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) window.closeRoiModal();
+        });
+      }
+
+      // Spotlight Flashlight Card Mouse Tracking
+      document.addEventListener('mousemove', (e) => {
+        document.querySelectorAll('.spotlight-card').forEach((card) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty('--mouse-x', `${x}px`);
+          card.style.setProperty('--mouse-y', `${y}px`);
+        });
+      });
+
+      // Canvas de Partículas Refinadas (Google Antigravity MainParticles Engine)
+      document.querySelectorAll('.main-particles-canvas').forEach((canvas) => {
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+        let mouse = { x: -1000, y: -1000, active: false };
+        let hoverAlpha = 0;
+
+        const colors = [
+          'rgba(1, 117, 239, ',   // Google/Nexxus Blue
+          'rgba(37, 201, 181, ',  // Nexxus Mint
+          'rgba(56, 189, 248, ',  // Sky 400
+          'rgba(147, 197, 253, '  // Light Blue
+        ];
+
+        const resize = () => {
+          const parent = canvas.parentElement;
+          if (!parent) return;
+          width = canvas.width = parent.offsetWidth;
+          height = canvas.height = parent.offsetHeight;
+          initParticles();
         };
 
-        video.onended = function () {
-          if (overlay) overlay.classList.remove('opacity-0', 'pointer-events-none');
-          if (progress) progress.style.width = '0%';
-        };
-      };
-
-      // Intersection Observer para animação de entrada do Banner Hero (aris-photograph DS)
-      const bannerObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('active');
-          }
-        });
-      }, { threshold: 0.12 });
-
-      document.querySelectorAll('.hero-banner-reveal').forEach(el => bannerObserver.observe(el));
-
-      // 6. Interactive ROI Simulator Engine
-      // FAQ Accordion Engine
-      window.toggleFaq = function (id) {
-        const ans = document.getElementById(`faq-answer-${id}`);
-        const icon = document.getElementById(`faq-icon-${id}`);
-        if (!ans) return;
-
-        const isHidden = ans.classList.contains('hidden');
-
-        // Close all other FAQ answers for accordion behavior
-        document.querySelectorAll('[id^="faq-answer-"]').forEach(el => el.classList.add('hidden'));
-        document.querySelectorAll('[id^="faq-icon-"]').forEach(el => {
-          if (el) el.innerText = '+';
-        });
-
-        if (isHidden) {
-          ans.classList.remove('hidden');
-          if (icon) icon.innerText = '−';
-        }
-      };
-
-      window.openRoiModal = function () {
-        const modal = document.getElementById('roi-modal');
-        const content = document.getElementById('roi-modal-content');
-        if (!modal) return;
-        modal.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
-        modal.classList.add('flex', 'opacity-100');
-        if (content) {
-          content.classList.remove('scale-95');
-          content.classList.add('scale-100');
-        }
-        if (window.calculateRoi) window.calculateRoi();
-      };
-
-      window.closeRoiModal = function () {
-        const modal = document.getElementById('roi-modal');
-        const content = document.getElementById('roi-modal-content');
-        if (!modal) return;
-        modal.classList.remove('opacity-100');
-        modal.classList.add('opacity-0', 'pointer-events-none');
-        setTimeout(() => {
-          modal.classList.remove('flex');
-          modal.classList.add('hidden');
-        }, 250);
-        if (content) {
-          content.classList.remove('scale-100');
-          content.classList.add('scale-95');
-        }
-      };
-
-      window.calculateRoi = function (source = 'range') {
-        const spendRange = document.getElementById('roi-spend');
-        const spendNum = document.getElementById('roi-spend-num');
-        const ticketRange = document.getElementById('roi-ticket');
-        const ticketNum = document.getElementById('roi-ticket-num');
-
-        if (!spendRange || !ticketRange) return;
-
-        let spend, ticket;
-        if (source === 'num') {
-          spend = parseFloat(spendNum.value || 5000);
-          ticket = parseFloat(ticketNum.value || 3000);
-          spendRange.value = Math.min(spend, 100000);
-          ticketRange.value = Math.min(ticket, 100000);
-        } else {
-          spend = parseFloat(spendRange.value || 5000);
-          ticket = parseFloat(ticketRange.value || 3000);
-          if (spendNum) spendNum.value = spend;
-          if (ticketNum) ticketNum.value = ticket;
-        }
-
-        const avgCpl = 80.0;
-        const conversionRate = 0.075;
-
-        const leads = Math.round(spend / avgCpl);
-        const sales = Math.max(1, Math.round(leads * conversionRate));
-        const revenue = sales * ticket;
-        const roas = (revenue / spend).toFixed(1);
-
-        const leadsEl = document.getElementById('roi-res-leads');
-        const salesEl = document.getElementById('roi-res-sales');
-        const roasEl = document.getElementById('roi-res-roas');
-        const revEl = document.getElementById('roi-res-revenue');
-
-        if (leadsEl) leadsEl.innerText = `${leads}`;
-        if (salesEl) salesEl.innerText = `${sales}`;
-        if (roasEl) roasEl.innerText = `${roas}x`;
-        if (revEl) revEl.innerText = `R$ ${revenue.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
-
-        const waBtn = document.getElementById('roi-whatsapp-btn');
-        if (waBtn) {
-          const msg = encodeURIComponent(`Olá! Fiz uma simulação de ROI no site da Nexxus (Investimento: R$ ${spend.toLocaleString('pt-BR')}, Ticket Médio: R$ ${ticket.toLocaleString('pt-BR')}) com previsão de R$ ${revenue.toLocaleString('pt-BR')} em faturamento. Gostaria de um diagnóstico comercial gratuito.`);
-          waBtn.href = `https://wa.me/5511999999999?text=${msg}`;
-        }
-      };
-
-      document.addEventListener('DOMContentLoaded', () => {
-        const spendRange = document.getElementById('roi-spend');
-        const spendNum = document.getElementById('roi-spend-num');
-        const ticketRange = document.getElementById('roi-ticket');
-        const ticketNum = document.getElementById('roi-ticket-num');
-
-        if (spendRange) spendRange.addEventListener('input', () => window.calculateRoi('range'));
-        if (spendNum) spendNum.addEventListener('input', () => window.calculateRoi('num'));
-        if (ticketRange) ticketRange.addEventListener('input', () => window.calculateRoi('range'));
-        if (ticketNum) ticketNum.addEventListener('input', () => window.calculateRoi('num'));
-
-        const modal = document.getElementById('roi-modal');
-        if (modal) {
-          modal.addEventListener('click', (e) => {
-            if (e.target === modal) window.closeRoiModal();
-          });
-        }
-
-        // Spotlight Flashlight Card Mouse Tracking
-        document.addEventListener('mousemove', (e) => {
-          document.querySelectorAll('.spotlight-card').forEach((card) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            card.style.setProperty('--mouse-x', `${x}px`);
-            card.style.setProperty('--mouse-y', `${y}px`);
-          });
-        });
-
-        // Canvas de Partículas Refinadas (Google Antigravity MainParticles Engine)
-        document.querySelectorAll('.main-particles-canvas').forEach((canvas) => {
-          const ctx = canvas.getContext('2d');
-          let width, height;
-          let particles = [];
-          let mouse = { x: -1000, y: -1000, active: false };
-          let hoverAlpha = 0;
-
-          const colors = [
-            'rgba(1, 117, 239, ',   // Google/Nexxus Blue
-            'rgba(37, 201, 181, ',  // Nexxus Mint
-            'rgba(56, 189, 248, ',  // Sky 400
-            'rgba(147, 197, 253, '  // Light Blue
-          ];
-
-          const resize = () => {
-            const parent = canvas.parentElement;
-            if (!parent) return;
-            width = canvas.width = parent.offsetWidth;
-            height = canvas.height = parent.offsetHeight;
-            initParticles();
-          };
-
-          const initParticles = () => {
-            particles = [];
-            const density = 22; // Micro-grid limpo
-            for (let x = 10; x < width; x += density) {
-              for (let y = 10; y < height; y += density) {
-                const baseX = x + (Math.random() - 0.5) * 8;
-                const baseY = y + (Math.random() - 0.5) * 8;
-                particles.push({
-                  baseX: baseX, baseY: baseY,
-                  x: baseX, y: baseY,
-                  vx: 0, vy: 0,
-                  size: Math.random() * 1.5 + 0.6,
-                  baseAlpha: Math.random() * 0.25 + 0.05,
-                  colorPrefix: colors[Math.floor(Math.random() * colors.length)]
-                });
-              }
+        const initParticles = () => {
+          particles = [];
+          const density = 22; // Micro-grid limpo
+          for (let x = 10; x < width; x += density) {
+            for (let y = 10; y < height; y += density) {
+              const baseX = x + (Math.random() - 0.5) * 8;
+              const baseY = y + (Math.random() - 0.5) * 8;
+              particles.push({
+                baseX: baseX, baseY: baseY,
+                x: baseX, y: baseY,
+                vx: 0, vy: 0,
+                size: Math.random() * 1.5 + 0.6,
+                baseAlpha: Math.random() * 0.25 + 0.05,
+                colorPrefix: colors[Math.floor(Math.random() * colors.length)]
+              });
             }
-          };
-
-          const animate = () => {
-            ctx.clearRect(0, 0, width, height);
-
-            const targetAlpha = mouse.active ? 1 : 0;
-            hoverAlpha += (targetAlpha - hoverAlpha) * 0.08;
-
-            particles.forEach((p) => {
-              const dx = mouse.x - p.x;
-              const dy = mouse.y - p.y;
-              const dist = Math.sqrt(dx * dx + dy * dy);
-
-              // Repulsão suave e natural ao passar o cursor
-              if (mouse.active && dist > 0 && dist < 140) {
-                const pushForce = (140 - dist) / 140;
-                const angle = Math.atan2(dy, dx);
-                p.vx -= Math.cos(angle) * pushForce * 1.2;
-                p.vy -= Math.sin(angle) * pushForce * 1.2;
-              }
-
-              // Física de retorno amortecido à posição original
-              p.vx += (p.baseX - p.x) * 0.05;
-              p.vy += (p.baseY - p.y) * 0.05;
-              p.vx *= 0.84;
-              p.vy *= 0.84;
-              p.x += p.vx;
-              p.y += p.vy;
-
-              // Partículas se iluminam suavemente na proximidade do cursor
-              let currentAlpha = p.baseAlpha * 0.25;
-              if (dist < 160 && mouse.active) {
-                const proximity = (160 - dist) / 160;
-                currentAlpha = (p.baseAlpha + proximity * 0.65) * hoverAlpha;
-              }
-
-              if (currentAlpha > 0.02) {
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                ctx.fillStyle = p.colorPrefix + currentAlpha + ')';
-                ctx.fill();
-              }
-            });
-
-            requestAnimationFrame(animate);
-          };
-
-          const section = canvas.parentElement;
-          if (section) {
-            section.addEventListener('mouseenter', () => { mouse.active = true; });
-            section.addEventListener('mouseleave', () => { mouse.active = false; mouse.x = -1000; mouse.y = -1000; });
-            section.addEventListener('mousemove', (e) => {
-              const rect = canvas.getBoundingClientRect();
-              mouse.x = e.clientX - rect.left;
-              mouse.y = e.clientY - rect.top;
-              mouse.active = true;
-            }, { passive: true });
           }
+        };
 
-          window.addEventListener('resize', resize);
-          resize();
-          animate();
-        });
+        const animate = () => {
+          ctx.clearRect(0, 0, width, height);
+
+          const targetAlpha = mouse.active ? 1 : 0;
+          hoverAlpha += (targetAlpha - hoverAlpha) * 0.08;
+
+          particles.forEach((p) => {
+            const dx = mouse.x - p.x;
+            const dy = mouse.y - p.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+
+            // Repulsão suave e natural ao passar o cursor
+            if (mouse.active && dist > 0 && dist < 140) {
+              const pushForce = (140 - dist) / 140;
+              const angle = Math.atan2(dy, dx);
+              p.vx -= Math.cos(angle) * pushForce * 1.2;
+              p.vy -= Math.sin(angle) * pushForce * 1.2;
+            }
+
+            // Física de retorno amortecido à posição original
+            p.vx += (p.baseX - p.x) * 0.05;
+            p.vy += (p.baseY - p.y) * 0.05;
+            p.vx *= 0.84;
+            p.vy *= 0.84;
+            p.x += p.vx;
+            p.y += p.vy;
+
+            // Partículas se iluminam suavemente na proximidade do cursor
+            let currentAlpha = p.baseAlpha * 0.25;
+            if (dist < 160 && mouse.active) {
+              const proximity = (160 - dist) / 160;
+              currentAlpha = (p.baseAlpha + proximity * 0.65) * hoverAlpha;
+            }
+
+            if (currentAlpha > 0.02) {
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+              ctx.fillStyle = p.colorPrefix + currentAlpha + ')';
+              ctx.fill();
+            }
+          });
+
+          requestAnimationFrame(animate);
+        };
+
+        const section = canvas.parentElement;
+        if (section) {
+          section.addEventListener('mouseenter', () => { mouse.active = true; });
+          section.addEventListener('mouseleave', () => { mouse.active = false; mouse.x = -1000; mouse.y = -1000; });
+          section.addEventListener('mousemove', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            mouse.x = e.clientX - rect.left;
+            mouse.y = e.clientY - rect.top;
+            mouse.active = true;
+          }, { passive: true });
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+        animate();
       });
-    </script>
+    });
+  </script>
 
-    <script id="mobile-menu-script">
-      /* ---- FAQ Ver mais / Ver menos ---- */
-      window.toggleMoreFaqs = function() {
-        var extras = document.querySelectorAll('.faq-extra-item');
-        var label  = document.getElementById('faq-toggle-more-label');
-        var icon   = document.getElementById('faq-toggle-more-icon');
-        if (!extras.length) return;
-        var isCollapsed = extras[0].classList.contains('hidden');
-        extras.forEach(function(el) {
-          if (isCollapsed) el.classList.remove('hidden');
-          else el.classList.add('hidden');
+  <script id="mobile-menu-script">
+    /* ---- FAQ Ver mais / Ver menos ---- */
+    window.toggleMoreFaqs = function () {
+      var extras = document.querySelectorAll('.faq-extra-item');
+      var label = document.getElementById('faq-toggle-more-label');
+      var icon = document.getElementById('faq-toggle-more-icon');
+      if (!extras.length) return;
+      var isCollapsed = extras[0].classList.contains('hidden');
+      extras.forEach(function (el) {
+        if (isCollapsed) el.classList.remove('hidden');
+        else el.classList.add('hidden');
+      });
+      if (label) label.textContent = isCollapsed ? 'Ver menos perguntas' : 'Ver mais 3 perguntas';
+      if (icon) icon.style.transform = isCollapsed ? 'rotate(180deg)' : 'rotate(0deg)';
+    };
+
+    /* ---- Modal de Diagnóstico Comercial ---- */
+    window.openDiagnosticoModal = function () {
+      var modal = document.getElementById('diagnostico-modal');
+      var content = document.getElementById('diagnostico-modal-content');
+      if (!modal) return;
+      modal.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+      modal.classList.add('flex', 'opacity-100');
+      if (content) {
+        content.classList.remove('scale-95');
+        content.classList.add('scale-100');
+      }
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeDiagnosticoModal = function () {
+      var modal = document.getElementById('diagnostico-modal');
+      var content = document.getElementById('diagnostico-modal-content');
+      if (!modal) return;
+      modal.classList.remove('opacity-100');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      if (content) {
+        content.classList.remove('scale-100');
+        content.classList.add('scale-95');
+      }
+      setTimeout(function () {
+        modal.classList.remove('flex');
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }, 250);
+    };
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var diagModal = document.getElementById('diagnostico-modal');
+      if (diagModal) {
+        diagModal.addEventListener('click', function (e) {
+          if (e.target === diagModal) window.closeDiagnosticoModal();
         });
-        if (label) label.textContent = isCollapsed ? 'Ver menos perguntas' : 'Ver mais 3 perguntas';
-        if (icon) icon.style.transform = isCollapsed ? 'rotate(180deg)' : 'rotate(0deg)';
-      };
+      }
+    });
 
-      /* ---- Modal de Diagnóstico Comercial ---- */
-      window.openDiagnosticoModal = function() {
-        var modal   = document.getElementById('diagnostico-modal');
-        var content = document.getElementById('diagnostico-modal-content');
-        if (!modal) return;
-        modal.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
-        modal.classList.add('flex', 'opacity-100');
-        if (content) {
-          content.classList.remove('scale-95');
-          content.classList.add('scale-100');
-        }
-        document.body.style.overflow = 'hidden';
-      };
-
-      window.closeDiagnosticoModal = function() {
-        var modal   = document.getElementById('diagnostico-modal');
-        var content = document.getElementById('diagnostico-modal-content');
-        if (!modal) return;
-        modal.classList.remove('opacity-100');
-        modal.classList.add('opacity-0', 'pointer-events-none');
-        if (content) {
-          content.classList.remove('scale-100');
-          content.classList.add('scale-95');
-        }
-        setTimeout(function() {
-          modal.classList.remove('flex');
-          modal.classList.add('hidden');
-          document.body.style.overflow = '';
-        }, 250);
-      };
-
-      document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
         var diagModal = document.getElementById('diagnostico-modal');
-        if (diagModal) {
-          diagModal.addEventListener('click', function(e) {
-            if (e.target === diagModal) window.closeDiagnosticoModal();
-          });
+        if (diagModal && !diagModal.classList.contains('hidden')) {
+          window.closeDiagnosticoModal();
         }
-      });
+      }
+    });
 
-      document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') {
-          var diagModal = document.getElementById('diagnostico-modal');
-          if (diagModal && !diagModal.classList.contains('hidden')) {
-            window.closeDiagnosticoModal();
-          }
+    /* ---- Mobile Comparison Tabs (Nexxus vs CLT/PJ) ---- */
+    window.switchCompareTab = function (tab) {
+      var nexxusCard = document.getElementById('cmp-card-nexxus');
+      var cltCard = document.getElementById('cmp-card-clt');
+      var nexxusBtn = document.getElementById('cmp-tab-nexxus');
+      var cltBtn = document.getElementById('cmp-tab-clt');
+      if (!nexxusCard || !cltCard || !nexxusBtn || !cltBtn) return;
+
+      if (tab === 'clt') {
+        nexxusCard.classList.add('hidden', 'lg:flex');
+        nexxusCard.classList.remove('flex');
+        cltCard.classList.remove('hidden');
+        cltCard.classList.add('flex');
+        cltBtn.classList.add('bg-slate-900', 'text-white', 'shadow-sm');
+        cltBtn.classList.remove('text-slate-600');
+        nexxusBtn.classList.remove('bg-nexxus-blue-600', 'text-white', 'shadow-sm');
+        nexxusBtn.classList.add('text-slate-600');
+      } else {
+        cltCard.classList.add('hidden', 'lg:flex');
+        cltCard.classList.remove('flex');
+        nexxusCard.classList.remove('hidden');
+        nexxusCard.classList.add('flex');
+        nexxusBtn.classList.add('bg-nexxus-blue-600', 'text-white', 'shadow-sm');
+        nexxusBtn.classList.remove('text-slate-600');
+        cltBtn.classList.remove('bg-slate-900', 'text-white', 'shadow-sm');
+        cltBtn.classList.add('text-slate-600');
+      }
+    };
+
+    /* ---- Mobile 6-Step Methodology Accordion ---- */
+    window.toggleMethodStep = function (stepNum) {
+      if (window.innerWidth >= 768) return;
+      var desc = document.getElementById('method-desc-' + stepNum);
+      var body = document.getElementById('method-body-' + stepNum);
+      var icon = document.getElementById('method-icon-' + stepNum);
+      if (!desc || !body || !icon) return;
+
+      var isHidden = body.classList.contains('hidden');
+      for (var i = 1; i <= 6; i++) {
+        var d = document.getElementById('method-desc-' + i);
+        var b = document.getElementById('method-body-' + i);
+        var ic = document.getElementById('method-icon-' + i);
+        if (d && b && ic) {
+          d.classList.add('hidden');
+          b.classList.add('hidden');
+          ic.textContent = '+';
         }
-      });
+      }
+      if (isHidden) {
+        desc.classList.remove('hidden');
+        body.classList.remove('hidden');
+        icon.textContent = '−';
+      }
+    };
 
-      /* ---- Mobile Comparison Tabs (Nexxus vs CLT/PJ) ---- */
-      window.switchCompareTab = function (tab) {
-        var nexxusCard = document.getElementById('cmp-card-nexxus');
-        var cltCard = document.getElementById('cmp-card-clt');
-        var nexxusBtn = document.getElementById('cmp-tab-nexxus');
-        var cltBtn = document.getElementById('cmp-tab-clt');
-        if (!nexxusCard || !cltCard || !nexxusBtn || !cltBtn) return;
+    /* ---- Mobile Menu Toggle (Hambúrguer) ---- */
+    window.toggleMobileMenu = function (forceClose) {
+      var drawer = document.getElementById('mobile-menu-drawer');
+      var panel = document.getElementById('mobile-menu-panel');
+      var backdrop = document.getElementById('mobile-menu-backdrop');
+      var btn = document.getElementById('mobile-menu-btn');
+      var hamIcon = document.getElementById('hamburger-icon');
+      var closeIcon = document.getElementById('close-icon');
+      if (!drawer || !panel || !btn) return;
 
-        if (tab === 'clt') {
-          nexxusCard.classList.add('hidden', 'lg:flex');
-          nexxusCard.classList.remove('flex');
-          cltCard.classList.remove('hidden');
-          cltCard.classList.add('flex');
-          cltBtn.classList.add('bg-slate-900', 'text-white', 'shadow-sm');
-          cltBtn.classList.remove('text-slate-600');
-          nexxusBtn.classList.remove('bg-nexxus-blue-600', 'text-white', 'shadow-sm');
-          nexxusBtn.classList.add('text-slate-600');
-        } else {
-          cltCard.classList.add('hidden', 'lg:flex');
-          cltCard.classList.remove('flex');
-          nexxusCard.classList.remove('hidden');
-          nexxusCard.classList.add('flex');
-          nexxusBtn.classList.add('bg-nexxus-blue-600', 'text-white', 'shadow-sm');
-          nexxusBtn.classList.remove('text-slate-600');
-          cltBtn.classList.remove('bg-slate-900', 'text-white', 'shadow-sm');
-          cltBtn.classList.add('text-slate-600');
+      var isOpen = drawer.getAttribute('aria-hidden') === 'false';
+      var shouldClose = forceClose === true || isOpen;
+
+      if (shouldClose) {
+        drawer.classList.add('pointer-events-none');
+        drawer.classList.remove('pointer-events-auto');
+        panel.classList.add('-translate-y-full');
+        panel.classList.remove('translate-y-0');
+        if (backdrop) {
+          backdrop.classList.remove('opacity-100');
+          backdrop.classList.add('opacity-0');
         }
-      };
-
-      /* ---- Mobile 6-Step Methodology Accordion ---- */
-      window.toggleMethodStep = function (stepNum) {
-        if (window.innerWidth >= 768) return;
-        var desc = document.getElementById('method-desc-' + stepNum);
-        var body = document.getElementById('method-body-' + stepNum);
-        var icon = document.getElementById('method-icon-' + stepNum);
-        if (!desc || !body || !icon) return;
-
-        var isHidden = body.classList.contains('hidden');
-        for (var i = 1; i <= 6; i++) {
-          var d = document.getElementById('method-desc-' + i);
-          var b = document.getElementById('method-body-' + i);
-          var ic = document.getElementById('method-icon-' + i);
-          if (d && b && ic) {
-            d.classList.add('hidden');
-            b.classList.add('hidden');
-            ic.textContent = '+';
-          }
+        drawer.setAttribute('aria-hidden', 'true');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-label', 'Abrir menu');
+        if (hamIcon) hamIcon.classList.remove('hidden');
+        if (closeIcon) closeIcon.classList.add('hidden');
+        document.body.style.overflow = '';
+      } else {
+        drawer.classList.remove('pointer-events-none');
+        drawer.classList.add('pointer-events-auto');
+        panel.classList.remove('-translate-y-full');
+        panel.classList.add('translate-y-0');
+        if (backdrop) {
+          backdrop.classList.remove('opacity-0');
+          backdrop.classList.add('opacity-100');
         }
-        if (isHidden) {
-          desc.classList.remove('hidden');
-          body.classList.remove('hidden');
-          icon.textContent = '−';
-        }
-      };
+        drawer.setAttribute('aria-hidden', 'false');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.setAttribute('aria-label', 'Fechar menu');
+        if (hamIcon) hamIcon.classList.add('hidden');
+        if (closeIcon) closeIcon.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+    };
 
-      /* ---- Mobile Menu Toggle (Hambúrguer) ---- */
-      window.toggleMobileMenu = function (forceClose) {
-        var drawer = document.getElementById('mobile-menu-drawer');
-        var panel = document.getElementById('mobile-menu-panel');
-        var backdrop = document.getElementById('mobile-menu-backdrop');
-        var btn = document.getElementById('mobile-menu-btn');
-        var hamIcon = document.getElementById('hamburger-icon');
-        var closeIcon = document.getElementById('close-icon');
-        if (!drawer || !panel || !btn) return;
-
-        var isOpen = drawer.getAttribute('aria-hidden') === 'false';
-        var shouldClose = forceClose === true || isOpen;
-
-        if (shouldClose) {
-          drawer.classList.add('pointer-events-none');
-          drawer.classList.remove('pointer-events-auto');
-          panel.classList.add('-translate-y-full');
-          panel.classList.remove('translate-y-0');
-          if (backdrop) {
-            backdrop.classList.remove('opacity-100');
-            backdrop.classList.add('opacity-0');
-          }
-          drawer.setAttribute('aria-hidden', 'true');
-          btn.setAttribute('aria-expanded', 'false');
-          btn.setAttribute('aria-label', 'Abrir menu');
-          if (hamIcon) hamIcon.classList.remove('hidden');
-          if (closeIcon) closeIcon.classList.add('hidden');
-          document.body.style.overflow = '';
-        } else {
-          drawer.classList.remove('pointer-events-none');
-          drawer.classList.add('pointer-events-auto');
-          panel.classList.remove('-translate-y-full');
-          panel.classList.add('translate-y-0');
-          if (backdrop) {
-            backdrop.classList.remove('opacity-0');
-            backdrop.classList.add('opacity-100');
-          }
-          drawer.setAttribute('aria-hidden', 'false');
-          btn.setAttribute('aria-expanded', 'true');
-          btn.setAttribute('aria-label', 'Fechar menu');
-          if (hamIcon) hamIcon.classList.add('hidden');
-          if (closeIcon) closeIcon.classList.remove('hidden');
-          document.body.style.overflow = 'hidden';
-        }
-      };
-
-      document.addEventListener('DOMContentLoaded', function () {
-        document.querySelectorAll('#mobile-menu-drawer a').forEach(function (link) {
-          link.addEventListener('click', function () {
-            window.toggleMobileMenu(true);
-          });
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('#mobile-menu-drawer a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          window.toggleMobileMenu(true);
         });
       });
+    });
 
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-          var drawer = document.getElementById('mobile-menu-drawer');
-          if (drawer && drawer.getAttribute('aria-hidden') === 'false') {
-            window.toggleMobileMenu(true);
-          }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        var drawer = document.getElementById('mobile-menu-drawer');
+        if (drawer && drawer.getAttribute('aria-hidden') === 'false') {
+          window.toggleMobileMenu(true);
         }
-      });
+      }
+    });
 
-      window.addEventListener('resize', function () {
-        if (window.innerWidth >= 1024) {
-          var drawer = document.getElementById('mobile-menu-drawer');
-          if (drawer && drawer.getAttribute('aria-hidden') === 'false') {
-            window.toggleMobileMenu(true);
-          }
+    window.addEventListener('resize', function () {
+      if (window.innerWidth >= 1024) {
+        var drawer = document.getElementById('mobile-menu-drawer');
+        if (drawer && drawer.getAttribute('aria-hidden') === 'false') {
+          window.toggleMobileMenu(true);
         }
-      });
-    </script>
+      }
+    });
+  </script>
 </body>
 
 </html>
