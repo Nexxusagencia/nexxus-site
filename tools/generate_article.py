@@ -22,6 +22,7 @@ Variáveis de ambiente:
 import os
 import re
 import sys
+import html
 import json
 import random
 import argparse
@@ -123,10 +124,10 @@ ANO ATUAL: {year}
 
 INSTRUÇÕES:
 - Título chamativo, direto ao ponto (máximo 70 chars)
-- Categoria (ex: "Prospecção B2B", "Gestão de Vendas", "Estratégia", "SDR & BDR", "CRM & Tecnologia")
+- Categoria: escolha EXATAMENTE UMA entre "Terceirização Comercial", "Vendas B2B", "Estratégia" ou "Métricas & SDR"
 - Resumo de 1 frase (máximo 180 chars) — usado como meta description
 - Conteúdo HTML completo do artigo com:
-  * Lead (parágrafo de abertura forte em <p class="lead ...">)
+  * Lead (parágrafo de abertura forte em <p class="text-lg ...">)
   * 3 a 4 seções com <h2> e parágrafos <p>
   * 1 lista <ul> com insights práticos
   * 1 caixa de conclusão/recomendação no final
@@ -134,11 +135,11 @@ INSTRUÇÕES:
   * Use as classes CSS exatamente como no exemplo abaixo
 
 CLASSES CSS A USAR (não mude):
-  Lead:       class="lead text-lg text-slate-700 font-light leading-relaxed mb-8"
-  H2:         class="text-2xl md:text-3xl font-bold text-slate-950 uppercase font-heading mt-12 mb-6 border-b border-slate-200 pb-3"
+  Lead:       class="text-lg text-slate-700 font-normal leading-relaxed mb-8"
+  H2:         class="text-2xl md:text-3xl font-bold text-slate-950 uppercase font-heading mt-10 mb-4 border-b border-slate-200 pb-3"
   Parágrafo:  class="text-slate-700 font-light leading-relaxed mb-6"
   Lista:      class="space-y-3 text-slate-700 font-light mb-8 list-disc list-inside bg-slate-50 p-6 rounded-2xl border border-slate-200"
-  Conclusão:  class="glass-card p-6 rounded-2xl border border-nexxus-mint-500/30 my-8" (com h3 class="text-xl font-bold text-nexxus-mint-400 uppercase font-heading mb-3")
+  Conclusão:  <div class="bg-slate-50 p-6 rounded-2xl border border-nexxus-blue-500/30 my-8"> com <h3 class="text-xl font-bold text-nexxus-blue-600 uppercase font-heading mb-3"> e <p class="text-slate-700 text-sm font-light leading-relaxed">
 
 RETORNE APENAS um JSON válido (sem markdown, sem ```):
 {{
@@ -146,23 +147,26 @@ RETORNE APENAS um JSON válido (sem markdown, sem ```):
   "category": "...",
   "summary": "...",
   "readTime": "X min de leitura",
-  "content_html": "<p class=\\"lead ...\\">...</p>\\n<h2 ...>...</h2>..."
+  "content_html": "<p class=\\"text-lg text-slate-700 font-normal leading-relaxed mb-8\\">...</p>\\n<h2 ...>...</h2>..."
 }}
 """
+
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
 
 
 def generate_article(topic: str, api_key: str) -> dict:
     client = genai.Client(api_key=api_key)
 
     prompt = ARTICLE_PROMPT.format(topic=topic, year=datetime.now().year)
-    print(f"  Gerando artigo: '{topic}'...")
+    print(f"  Gerando artigo com {GEMINI_MODEL}: '{topic}'...")
 
     response = client.models.generate_content(
-        model="gemini-2.5-flash",
+        model=GEMINI_MODEL,
         contents=prompt,
         config=genai_types.GenerateContentConfig(
             temperature=0.7,
-            max_output_tokens=4096,
+            max_output_tokens=8192,
+            response_mime_type="application/json",
         )
     )
 
@@ -180,23 +184,61 @@ def generate_article(topic: str, api_key: str) -> dict:
 
 COVER_PLACEHOLDER = "nexxusagencia.com.br/assets/article-checklist-terceirizacao-b2b.jpg"
 
-def build_post_entry(slug, title, category, date_str, read_time_str, summary, content_html):
-    # Escapa backticks no content_html para não quebrar o template literal JS
-    content_escaped = content_html.replace('`', "'").replace('${', '$_{')
-    return f'''    {{
-      "slug": "{slug}",
-      "title": "{title}",
-      "category": "{category}",
-      "date": "{date_str}",
-      "readTime": "{read_time_str}",
-      "coverImage": "{COVER_PLACEHOLDER}",
-      "summary": "{summary}",
-      "seoTitle": "{title} | Nexxus",
-      "seoDescription": "{summary}",
-      "content": `
-{textwrap.indent(content_escaped, "        ")}
-      `
-    }}'''
+COVER_POOL = [
+    "nexxusagencia.com.br/assets/article-cadencia-multicanal.jpg",
+    "nexxusagencia.com.br/assets/article-inteligencia-sinais.jpg",
+    "nexxusagencia.com.br/assets/article-handoff-sdr-closer.jpg",
+    "nexxusagencia.com.br/assets/article-benchmark-sdr-metricas.jpg",
+    "nexxusagencia.com.br/assets/article-reducao-noshow-reuniao.jpg",
+    "nexxusagencia.com.br/assets/article-closer-fechando-contrato.jpg",
+    "nexxusagencia.com.br/assets/article-matriz-decisao-b2b.jpg",
+    "nexxusagencia.com.br/assets/article-janela-rampa-vendas.jpg",
+    "nexxusagencia.com.br/assets/article-custos-clt-vs-bpo.jpg",
+    "nexxusagencia.com.br/assets/article-precificacao-bpo.jpg",
+    COVER_PLACEHOLDER,
+]
+
+
+def pick_cover_image(artigo_content: str) -> str:
+    unused = [img for img in COVER_POOL if img not in artigo_content]
+    pool = unused if unused else COVER_POOL
+    return random.choice(pool)
+
+
+def map_data_category(category: str) -> str:
+    norm = category.lower()
+    if "terceir" in norm or "bpo" in norm:
+        return "terceirizacao"
+    if "métric" in norm or "metric" in norm or "sdr" in norm or "bdr" in norm:
+        return "metricas"
+    if "estrat" in norm or "gest" in norm or "playbook" in norm or "revops" in norm:
+        return "estrategia"
+    return "vendas-b2b"
+
+
+def build_post_entry(slug, title, category, date_str, read_time_str, summary, content_html, cover_image=COVER_PLACEHOLDER):
+    # Escapa caracteres especiais para não quebrar o template literal JS
+    content_escaped = (
+        content_html
+        .replace('\\', '\\\\')
+        .replace('`', '\\`')
+        .replace('${', '\\${')
+    )
+    js_str = lambda v: json.dumps(v, ensure_ascii=False)
+    return f'''      {{
+        "slug": {js_str(slug)},
+        "title": {js_str(title)},
+        "category": {js_str(category)},
+        "date": {js_str(date_str)},
+        "readTime": {js_str(read_time_str)},
+        "coverImage": {js_str(cover_image)},
+        "summary": {js_str(summary)},
+        "seoTitle": {js_str(f"{title} | Nexxus")},
+        "seoDescription": {js_str(summary)},
+        "content": `
+{textwrap.indent(content_escaped, "          ")}
+        `
+      }}'''
 
 
 def inject_into_artigo_html(artigo_path, post_entry):
@@ -206,8 +248,12 @@ def inject_into_artigo_html(artigo_path, post_entry):
     # Insere como PRIMEIRO item do array BLOG_POSTS_DB
     # Encontra: const BLOG_POSTS_DB = [
     pattern = r'(const BLOG_POSTS_DB\s*=\s*\[)'
-    replacement = r'\1\n' + post_entry + ',\n'
-    new_content = re.sub(pattern, replacement, content, count=1)
+    new_content = re.sub(
+        pattern,
+        lambda m: m.group(1) + '\n' + post_entry + ',',
+        content,
+        count=1,
+    )
 
     if new_content == content:
         print("  [WARN] Não encontrou BLOG_POSTS_DB no artigo.html — verifique o arquivo.")
@@ -222,45 +268,56 @@ def inject_into_artigo_html(artigo_path, post_entry):
 # Atualizar blog.html (adiciona card no topo da grade)
 # ---------------------------------------------------------------------------
 
-def build_blog_card(slug, title, category, date_str, read_time_str, summary):
-    return f'''              <!-- {title} -->
-              <article class="glass-card rounded-2xl overflow-hidden border border-white/10 hover:border-nexxus-blue-500/40 transition-all group flex flex-col">
-                <div class="relative overflow-hidden aspect-video bg-slate-900">
-                  <img src="{COVER_PLACEHOLDER}" alt="{title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80">
-                  <div class="absolute top-3 left-3">
-                    <span class="px-3 py-1 rounded-full bg-nexxus-blue-500/80 text-white text-xs font-semibold backdrop-blur-sm">{category}</span>
+def build_blog_card(slug, title, category, date_str, read_time_str, summary, cover_image=COVER_PLACEHOLDER):
+    data_cat = map_data_category(category)
+    title_esc = html.escape(title)
+    cat_esc = html.escape(category)
+    summary_esc = html.escape(summary)
+    return f'''            <!-- {title_esc} -->
+            <article data-category="{data_cat}" class="article-card spotlight-card bg-slate-50/90 border border-slate-200/90 p-5 rounded-3xl relative shadow-sm hover:shadow-xl transition-all flex flex-col justify-between reveal-scale delay-1 group">
+              <div class="space-y-4">
+                <a href="artigo.html?slug={slug}" class="block relative rounded-2xl overflow-hidden h-[210px] border border-slate-200">
+                  <img src="{cover_image}" alt="{title_esc}" loading="lazy" width="400" height="210" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                  <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-950/85 backdrop-blur-md border border-white/10 text-white text-[11px] font-mono font-bold uppercase">
+                    {cat_esc}
                   </div>
-                </div>
-                <div class="p-6 flex flex-col flex-1 gap-3">
-                  <div class="flex items-center gap-3 text-xs text-slate-500 font-mono">
-                    <span>{date_str}</span>
-                    <span>·</span>
-                    <span>{read_time_str}</span>
-                  </div>
-                  <h3 class="text-white font-bold text-lg font-heading leading-snug group-hover:text-nexxus-blue-400 transition-colors">{title}</h3>
-                  <p class="text-slate-400 text-sm font-light leading-relaxed flex-1">{summary}</p>
-                  <a href="artigo.html?slug={slug}" class="inline-flex items-center gap-2 text-nexxus-blue-400 hover:text-white text-sm font-semibold transition-colors mt-auto pt-2 border-t border-white/10">
-                    Ler artigo completo
-                    <iconify-icon icon="solar:arrow-right-bold"></iconify-icon>
-                  </a>
-                </div>
-              </article>'''
+                </a>
+
+                <div class="text-xs font-mono text-slate-500">{date_str} • {read_time_str}</div>
+
+                <h2 class="text-lg font-bold text-slate-950 uppercase font-heading leading-tight group-hover:text-nexxus-blue-600 transition-colors">
+                  <a href="artigo.html?slug={slug}">{title_esc}</a>
+                </h2>
+
+                <p class="text-xs text-slate-600 font-light leading-relaxed">
+                  {summary_esc}
+                </p>
+              </div>
+
+              <a href="artigo.html?slug={slug}" class="inline-flex items-center gap-1.5 text-xs font-bold text-nexxus-blue-600 hover:text-nexxus-blue-700 transition-colors pt-4 mt-4 border-t border-slate-200/80">
+                <span>LER ARTIGO COMPLETO</span>
+                <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+              </a>
+            </article>'''
 
 
 def inject_into_blog_html(blog_path, card_html):
     with open(blog_path, 'r', encoding='utf-8') as f:
         content = f.read()
 
-    # Encontra o início da grade de artigos (primeira div com grid)
-    pattern = r'(<!-- Grade de Artigos -->|id="blog-grid"|class="[^"]*grid[^"]*grid-cols[^"]*")'
-    match = re.search(pattern, content)
-    if not match:
-        print("  [WARN] Não encontrou grade de artigos no blog.html — card não adicionado.")
-        return False
+    # Procura primeiro o grid dentro da seção #artigos-grid
+    section_match = re.search(r'id="artigos-grid".*?(<div[^>]*class="[^"]*grid[^"]*grid-cols[^"]*"[^>]*>)', content, flags=re.DOTALL)
+    if section_match:
+        insert_pos = section_match.end(1)
+    else:
+        pattern = r'(<!-- Grade de Artigos -->|id="blog-grid"|class="[^"]*grid[^"]*grid-cols[^"]*")'
+        match = re.search(pattern, content)
+        if not match:
+            print("  [WARN] Não encontrou grade de artigos no blog.html — card não adicionado.")
+            return False
+        insert_pos = content.find('>', match.end()) + 1
 
-    # Insere o card logo após o container da grade
-    insert_pos = content.find('>', match.end()) + 1
-    new_content = content[:insert_pos] + '\n' + card_html + '\n' + content[insert_pos:]
+    new_content = content[:insert_pos] + '\n\n' + card_html + '\n' + content[insert_pos:]
     with open(blog_path, 'w', encoding='utf-8') as f:
         f.write(new_content)
     return True
@@ -317,15 +374,18 @@ def main():
     print(f"  Categoria: {category}")
     print(f"  Read time: {rt}")
 
+    cover_image = pick_cover_image(artigo_content)
+    print(f"  Capa: {cover_image}")
+
     # Monta a entrada JS
-    post_entry = build_post_entry(slug, title, category, date_str, rt, summary, content_html)
+    post_entry = build_post_entry(slug, title, category, date_str, rt, summary, content_html, cover_image)
 
     # Injeta no artigo.html
     ok1 = inject_into_artigo_html(ARTIGO_HTML, post_entry)
     print(f"  artigo.html: {'[OK]' if ok1 else '[FALHOU]'}")
 
     # Adiciona card no blog.html
-    card = build_blog_card(slug, title, category, date_str, rt, summary)
+    card = build_blog_card(slug, title, category, date_str, rt, summary, cover_image)
     ok2 = inject_into_blog_html(BLOG_HTML, card)
     print(f"  blog.html:   {'[OK]' if ok2 else '[FALHOU]'}")
 
