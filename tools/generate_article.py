@@ -24,6 +24,7 @@ import re
 import sys
 import html
 import json
+import time
 import random
 import argparse
 import textwrap
@@ -152,31 +153,76 @@ RETORNE APENAS um JSON válido (sem markdown, sem ```):
 """
 
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
+FALLBACK_MODELS = [
+    "gemini-3.8-flash",
+    "gemini-3.8-flash-lite",
+    "gemini-2.5-flash-lite",
+]
+
+
+def _candidate_models(client) -> list[str]:
+    candidates = [GEMINI_MODEL] + [m for m in FALLBACK_MODELS if m != GEMINI_MODEL]
+    try:
+        discovered = []
+        for m in client.models.list():
+            name = (getattr(m, "name", "") or "").replace("models/", "")
+            actions = getattr(m, "supported_actions", None) or []
+            if (
+                "gemini" in name
+                and "flash" in name
+                and not any(x in name for x in ("audio", "tts", "image", "embedding", "live", "thinking", "001"))
+                and (not actions or "generateContent" in actions)
+            ):
+                discovered.append(name)
+        for name in sorted(set(discovered), reverse=True):
+            if name not in candidates:
+                candidates.append(name)
+    except Exception as e:
+        print(f"  [WARN] Não foi possível listar modelos disponíveis: {e}")
+    return candidates
 
 
 def generate_article(topic: str, api_key: str) -> dict:
     client = genai.Client(api_key=api_key)
 
     prompt = ARTICLE_PROMPT.format(topic=topic, year=datetime.now().year)
-    print(f"  Gerando artigo com {GEMINI_MODEL}: '{topic}'...")
+    candidates = _candidate_models(client)
+    last_error = None
 
-    response = client.models.generate_content(
-        model=GEMINI_MODEL,
-        contents=prompt,
-        config=genai_types.GenerateContentConfig(
-            temperature=0.7,
-            max_output_tokens=8192,
-            response_mime_type="application/json",
-        )
-    )
+    for model_name in candidates:
+        for attempt in range(1, 4):
+            try:
+                print(f"  Gerando artigo com {model_name} (tentativa {attempt}/3): '{topic}'...")
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=genai_types.GenerateContentConfig(
+                        temperature=0.7,
+                        max_output_tokens=8192,
+                        response_mime_type="application/json",
+                    )
+                )
+                raw = response.text.strip()
+                raw = re.sub(r'^```(?:json)?\s*', '', raw, flags=re.MULTILINE)
+                raw = re.sub(r'\s*```$', '', raw, flags=re.MULTILINE)
+                return json.loads(raw)
+            except Exception as e:
+                last_error = e
+                msg = str(e)
+                print(f"  [WARN] Falha em {model_name} (tentativa {attempt}/3): {msg[:240]}")
+                # Erro 404 (modelo inexistente/descontinuado): pula direto para o próximo modelo
+                if "404" in msg or "NOT_FOUND" in msg:
+                    break
+                # Erro transitório (503/429/overloaded/unavailable): aguarda e tenta novamente
+                if any(k in msg for k in ("503", "429", "UNAVAILABLE", "RESOURCE_EXHAUSTED", "high demand")):
+                    if attempt < 3:
+                        wait_s = attempt * 8
+                        print(f"  Aguardando {wait_s}s antes de tentar novamente...")
+                        time.sleep(wait_s)
+                        continue
+                break
 
-    raw = response.text.strip()
-    # Remove markdown code fences se vier
-    raw = re.sub(r'^```(?:json)?\s*', '', raw, flags=re.MULTILINE)
-    raw = re.sub(r'\s*```$', '', raw, flags=re.MULTILINE)
-
-    data = json.loads(raw)
-    return data
+    raise RuntimeError(f"Não foi possível gerar artigo com nenhum modelo ({candidates}): {last_error}")
 
 # ---------------------------------------------------------------------------
 # Injeção no artigo.html
