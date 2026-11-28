@@ -31,16 +31,18 @@ import textwrap
 from datetime import datetime
 
 # ---------------------------------------------------------------------------
-# Dependência: google-genai (SDK atual)
+# Dependência: google-genai (SDK atual, importada sob demanda na geração)
 # ---------------------------------------------------------------------------
-try:
-    from google import genai
-    from google.genai import types as genai_types
-except ImportError:
-    print("Instalando google-genai...")
-    os.system(f"{sys.executable} -m pip install google-genai --quiet")
-    from google import genai
-    from google.genai import types as genai_types
+def _load_genai():
+    try:
+        from google import genai
+        from google.genai import types as genai_types
+    except ImportError:
+        print("Instalando google-genai...")
+        os.system(f"{sys.executable} -m pip install google-genai --quiet")
+        from google import genai
+        from google.genai import types as genai_types
+    return genai, genai_types
 
 # ---------------------------------------------------------------------------
 # Configuração
@@ -48,6 +50,7 @@ except ImportError:
 BASE_DIR    = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARTIGO_HTML = os.path.join(BASE_DIR, "artigo.html")
 BLOG_HTML   = os.path.join(BASE_DIR, "blog.html")
+INDEX_HTML  = os.path.join(BASE_DIR, "index.html")
 
 MESES_PT = {
     1:"Janeiro",2:"Fevereiro",3:"Março",4:"Abril",5:"Maio",6:"Junho",
@@ -183,6 +186,7 @@ def _candidate_models(client) -> list[str]:
 
 
 def generate_article(topic: str, api_key: str) -> dict:
+    genai, genai_types = _load_genai()
     client = genai.Client(api_key=api_key)
 
     prompt = ARTICLE_PROMPT.format(topic=topic, year=datetime.now().year)
@@ -368,6 +372,110 @@ def inject_into_blog_html(blog_path, card_html):
         f.write(new_content)
     return True
 
+
+# ---------------------------------------------------------------------------
+# Atualizar index.html (mantém os 3 artigos mais recentes na home)
+# ---------------------------------------------------------------------------
+
+def extract_recent_posts(artigo_path: str, limit: int = 3) -> list[dict]:
+    with open(artigo_path, 'r', encoding='utf-8') as f:
+        content = f.read()
+
+    db_match = re.search(r'const BLOG_POSTS_DB\s*=\s*\[(.*?)\];', content, flags=re.DOTALL)
+    if not db_match:
+        return []
+
+    db_block = db_match.group(1)
+    # Quebra cada post a partir de "slug": até "content":
+    post_chunks = re.findall(r'("slug":.*?)"content":', db_block, flags=re.DOTALL)
+    fields = ("slug", "title", "category", "date", "readTime", "coverImage", "summary")
+    posts = []
+
+    for chunk in post_chunks[:limit]:
+        post = {}
+        for field in fields:
+            m = re.search(rf'"{field}"\s*:\s*("(?:\\.|[^"\\])*")', chunk)
+            if m:
+                post[field] = json.loads(m.group(1))
+        if post.get("slug") and post.get("title"):
+            posts.append(post)
+
+    return posts
+
+
+def resolve_post_href(slug: str) -> str:
+    static_file = os.path.join(BASE_DIR, f"{slug}.html")
+    if os.path.exists(static_file):
+        return f"{slug}.html"
+    return f"artigo.html?slug={slug}"
+
+
+def build_home_blog_card(post: dict, index_num: int) -> str:
+    href = resolve_post_href(post["slug"])
+    title_esc = html.escape(post["title"])
+    cat_esc = html.escape(post.get("category", "Vendas B2B"))
+    summary_esc = html.escape(post.get("summary", ""))
+    date_esc = html.escape(post.get("date", ""))
+    rt_esc = html.escape(post.get("readTime", "5 min de leitura"))
+    cover = html.escape(post.get("coverImage", COVER_PLACEHOLDER))
+
+    return f'''            <!-- Card {index_num} -->
+            <div class="spotlight-card bg-slate-50/90 border border-slate-200/90 p-5 rounded-3xl relative shadow-sm hover:shadow-xl transition-all flex flex-col justify-between reveal-scale delay-{index_num} group">
+              <div class="space-y-4">
+                <a href="{href}" class="block relative rounded-2xl overflow-hidden h-[200px] border border-slate-200">
+                  <img src="{cover}" alt="{title_esc}" loading="lazy" width="400" height="200" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                  <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-950/85 backdrop-blur-md border border-white/10 text-white text-[11px] font-mono font-bold uppercase">
+                    {cat_esc}
+                  </div>
+                </a>
+
+                <div class="text-xs font-mono text-slate-500">{date_esc} • {rt_esc}</div>
+
+                <h3 class="text-lg font-bold text-slate-950 uppercase font-heading leading-tight group-hover:text-nexxus-blue-600 transition-colors">
+                  <a href="{href}">{title_esc}</a>
+                </h3>
+
+                <p class="text-xs text-slate-600 font-light leading-relaxed">
+                  {summary_esc}
+                </p>
+              </div>
+
+              <a href="{href}" class="inline-flex items-center gap-1.5 text-xs font-bold text-nexxus-blue-600 hover:text-nexxus-blue-700 transition-colors pt-4 mt-4 border-t border-slate-200/80">
+                <span>LER ARTIGO</span>
+                <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+              </a>
+            </div>'''
+
+
+def sync_home_blog_cards(index_path: str, artigo_path: str, limit: int = 3) -> bool:
+    if not os.path.exists(index_path):
+        print("  [WARN] index.html não encontrado — destaques da home não atualizados.")
+        return False
+
+    posts = extract_recent_posts(artigo_path, limit=limit)
+    if not posts:
+        print("  [WARN] Nenhum post encontrado em artigo.html para atualizar a home.")
+        return False
+
+    with open(index_path, 'r', encoding='utf-8') as f:
+        content = f.read()
+
+    start_marker = "<!-- HOME_BLOG_CARDS_START -->"
+    end_marker = "<!-- HOME_BLOG_CARDS_END -->"
+    pattern = re.compile(re.escape(start_marker) + r'.*?' + re.escape(end_marker), flags=re.DOTALL)
+
+    if not pattern.search(content):
+        print("  [WARN] Marcadores HOME_BLOG_CARDS_START/END não encontrados no index.html.")
+        return False
+
+    cards_html = "\n\n".join(build_home_blog_card(post, i + 1) for i, post in enumerate(posts))
+    replacement = f"{start_marker}\n\n{cards_html}\n\n            {end_marker}"
+    new_content = pattern.sub(lambda _: replacement, content, count=1)
+
+    with open(index_path, 'w', encoding='utf-8') as f:
+        f.write(new_content)
+    return True
+
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
@@ -376,7 +484,13 @@ def main():
     parser = argparse.ArgumentParser(description="Gera artigo automático para o blog Nexxus")
     parser.add_argument('--topic', type=str, default='', help='Tema do artigo (opcional)')
     parser.add_argument('--dry-run', action='store_true', help='Apenas mostra o que seria gerado')
+    parser.add_argument('--sync-home', action='store_true', help='Apenas sincroniza os 3 artigos mais recentes na home (index.html)')
     args = parser.parse_args()
+
+    if args.sync_home:
+        ok3 = sync_home_blog_cards(INDEX_HTML, ARTIGO_HTML)
+        print(f"  index.html:  {'[OK]' if ok3 else '[FALHOU]'}")
+        return
 
     api_key = os.environ.get('GEMINI_API_KEY', '')
     if not api_key:
@@ -434,6 +548,10 @@ def main():
     card = build_blog_card(slug, title, category, date_str, rt, summary, cover_image)
     ok2 = inject_into_blog_html(BLOG_HTML, card)
     print(f"  blog.html:   {'[OK]' if ok2 else '[FALHOU]'}")
+
+    # Atualiza os 3 destaques da home (index.html)
+    ok3 = sync_home_blog_cards(INDEX_HTML, ARTIGO_HTML)
+    print(f"  index.html:  {'[OK]' if ok3 else '[FALHOU]'}")
 
     if ok1:
         print(f"\n  Artigo gerado com sucesso!")
