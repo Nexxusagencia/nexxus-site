@@ -46,40 +46,34 @@ DESIGN_TOKENS = {
 }
 
 @app.route("/")
+@app.route("/index.html")
 @app.route("/index-nexxus.html")
 def index():
-    nexxus_path = os.path.join(os.path.dirname(__file__), "index-nexxus.html")
-    return send_file(nexxus_path)
+    return send_file(os.path.join(os.path.dirname(__file__), "index.html"))
 
 @app.route("/sobre")
 @app.route("/sobre.html")
 @app.route("/sobre-nexxus.html")
 def sobre():
-    sobre_path = os.path.join(os.path.dirname(__file__), "sobre-nexxus.html")
-    return send_file(sobre_path)
+    return send_file(os.path.join(os.path.dirname(__file__), "sobre.html"))
 
 @app.route("/servicos")
 @app.route("/servicos.html")
 @app.route("/servicos-nexxus.html")
 def servicos():
-    servicos_path = os.path.join(os.path.dirname(__file__), "servicos-nexxus.html")
-    return send_file(servicos_path)
+    return send_file(os.path.join(os.path.dirname(__file__), "servicos.html"))
 
 @app.route("/contato")
 @app.route("/contato.html")
 @app.route("/contato-nexxus.html")
 def contato():
-    contato_path = os.path.join(os.path.dirname(__file__), "contato-nexxus.html")
-    return send_file(contato_path)
+    return send_file(os.path.join(os.path.dirname(__file__), "contato.html"))
 
 @app.route("/blog")
 @app.route("/blog.html")
 @app.route("/blog-nexxus.html")
 def blog():
-    blog_path = os.path.join(os.path.dirname(__file__), "blog-nexxus.html")
-    if not os.path.exists(blog_path):
-        blog_path = os.path.join(os.path.dirname(__file__), "blog.html")
-    return send_file(blog_path)
+    return send_file(os.path.join(os.path.dirname(__file__), "blog.html"))
 
 @app.route("/blog/<path:slug>")
 def blog_article(slug):
