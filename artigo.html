@@ -552,6 +552,39 @@
   <script>
     const BLOG_POSTS_DB = [
       {
+        "slug": "kommo-crm-no-outbound-guia-pratico-de-configuracao-e-pipelin",
+        "title": "Kommo CRM no Outbound: Guia Prático de Configuração e Pipeline",
+        "category": "Vendas B2B",
+        "date": "08 de Dezembro de 2026",
+        "readTime": "3 min de leitura",
+        "coverImage": "nexxusagencia.com.br/assets/article-inteligencia-sinais.jpg",
+        "summary": "Aprenda a estruturar o Kommo CRM para prospecção ativa B2B: etapas de cadência, automações de WhatsApp e regras para evitar gargalos no time de SDRs.",
+        "seoTitle": "Kommo CRM no Outbound: Guia Prático de Configuração e Pipeline | Nexxus",
+        "seoDescription": "Aprenda a estruturar o Kommo CRM para prospecção ativa B2B: etapas de cadência, automações de WhatsApp e regras para evitar gargalos no time de SDRs.",
+        "content": `
+          <p class="text-lg text-slate-700 font-normal leading-relaxed mb-8">Adaptar um CRM nativamente desenhado para conversas e mensageria a uma esteira rigorosa de prospecção ativa é o divisor de águas entre ter um funil previsível ou um cemitério digital de contatos. No mercado B2B brasileiro em 2026, onde o WhatsApp se consolidou como canal definitivo de validação junto a C-levels e diretores, o Kommo desponta como uma das soluções mais ágeis — desde que sua arquitetura técnica não confunda cadência de prospecção com fechamento comercial.</p>
+          <h2 class="text-2xl md:text-3xl font-bold text-slate-950 uppercase font-heading mt-10 mb-4 border-b border-slate-200 pb-3">1. Arquitetura de Funis: Isole a Pré-Venda do Fechamento</h2>
+          <p class="text-slate-700 font-light leading-relaxed mb-6">O erro mais frequente ao configurar o Kommo para outbound é colocar leads não qualificados dentro do mesmo funil onde os executivos de vendas (Closers) negociam propostas. A prospecção ativa trabalha com volumes maiores e taxas de conversão de etapa sensivelmente mais baixas. Misturar essas fases distorce os indicadores de taxa de ganho e infla artificialmente o forecast da empresa.</p>
+          <p class="text-slate-700 font-light leading-relaxed mb-6">A estrutura recomendada exige ao menos dois funis distintos: o <strong>Funil de Prospecção/SDR</strong> e o <strong>Funil de Oportunidades/Closer</strong>. No primeiro, o objetivo único é obter contato efetivo, qualificar o perfil segundo o ICP e agendar a reunião diagnóstica. Uma vez confirmada a reunião e cumprido o checklist mínimo de qualificação, o lead é transferido automaticamente para o funil principal através de gatilhos nativos da plataforma.</p>
+          <h2 class="text-2xl md:text-3xl font-bold text-slate-950 uppercase font-heading mt-10 mb-4 border-b border-slate-200 pb-3">2. Mapeamento de Etapas Baseado em Ações do Prospect</h2>
+          <p class="text-slate-700 font-light leading-relaxed mb-6">Evite criar etapas descritivas da sua própria rotina, como 'Ligar para o Lead' ou 'Enviado E-mail 1'. O pipeline do Kommo deve refletir o status de engajamento do tomador de decisão. Isso garante clareza visual instantânea tanto para os SDRs quanto para a liderança comercial.</p>
+          <p class="text-slate-700 font-light leading-relaxed mb-6">Recomendamos a seguinte sequência linear no funil de pré-venda: <em>Lead Mapeado (Sem Contato)</em>, <em>Em Cadência Ativa (Tentativas em Andamento)</em>, <em>Contato Efetivo / Em Diálogo</em>, <em>Reunião Agendada (Qualificado)</em> e <em>No-Show / Remarcação</em>. Ao parametrizar as perdas, crie campos obrigatórios detalhados: perfil fora do ICP, sem orçamento no momento, timing inadequado ou falta de resposta após ciclo completo.</p>
+          <h2 class="text-2xl md:text-3xl font-bold text-slate-950 uppercase font-heading mt-10 mb-4 border-b border-slate-200 pb-3">3. Configuração do Digital Pipeline e Integração de WhatsApp</h2>
+          <p class="text-slate-700 font-light leading-relaxed mb-6">A grande vantagem do Kommo no ecossistema de vendas brasileiro é o Digital Pipeline com bots contextuais (Salesbot). Contudo, no outbound B2B de alto valor agregado, disparos massivos automáticos queimam sua base e bloqueiam números corporativos. O robô deve atuar como suporte à cadência mista do pré-vendedor, não como um substituto inconsequente da abordagem consultiva.</p>
+          <p class="text-slate-700 font-light leading-relaxed mb-6">Configure automações para criar tarefas diárias obrigatórias com prazos curtos (SLAs de 2 a 4 horas). Quando um lead interage via WhatsApp após uma abordagem fria, a automação deve movimentar o card imediatamente para 'Contato Efetivo' e emitir alerta sonoro para o SDR assumir a conversa manual em menos de 5 minutos, momento em que o interesse do lead está no pico.</p>
+          <ul class="space-y-3 text-slate-700 font-light mb-8 list-disc list-inside bg-slate-50 p-6 rounded-2xl border border-slate-200">
+          <li><strong>Campos Personalizados Mandatórios:</strong> Bloqueie o avanço de etapa sem preenchimento prévio de Cargo, Dores Principais, Sistema em Uso e Faturamento Estimado.</li>
+          <li><strong>Distribuição Inteligente (Lead Routing):</strong> Configure a atribuição de responsáveis por rodízio (round-robin) para equalizar a carga de contas entre os SDRs do time.</li>
+          <li><strong>Controle Rígido de Tarefas Expiradas:</strong> Mantenha uma política de zero tarefas vencidas no Kommo; tarefas atrasadas sinalizam gargalo imediato na capacidade do operador.</li>
+          <li><strong>Tags de Origem e Canal:</strong> Utilize tags padronizadas (ex.: [Outbound-Apollo], [Outbound-LinkedIn]) para rastrear o ROI exato de cada fonte de dados importada.</li>
+          </ul>
+          <div class="bg-slate-50 p-6 rounded-2xl border border-nexxus-blue-500/30 my-8">
+          <h3 class="text-xl font-bold text-nexxus-blue-600 uppercase font-heading mb-3">Recomendação Prática da Nexxus</h3>
+          <p class="text-slate-700 text-sm font-light leading-relaxed">O CRM não resolve processos comerciais mal desenhados; ele apenas amplifica a eficiência da rotina prévia. Antes de adicionar dezenas de gatilhos automáticos no Kommo, valide a cadência em campo por pelo menos duas semanas com scripts manuais. Quando o processo provar conversão consistente de reunião agendada acima de 3% a 5% sobre os leads contactados, automatize a esteira para ganhar escala operacional sem sacrificar a personalização.</p>
+          </div>
+        `
+      },
+      {
         "slug": "como-calcular-o-ltv-e-priorizar-clientes-no-b2b",
         "title": "Como Calcular o LTV e Priorizar Clientes no B2B",
         "category": "Métricas & SDR",
